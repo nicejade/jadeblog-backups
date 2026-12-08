@@ -1,0 +1,1119 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  
+
+    <title>熵增定律：一切都会变乱？你漏掉了“孤立”二字 | 晚晴幽草轩</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+    
+    <meta name="author" content="晚晴幽草轩轩主">
+    
+    <meta name="theme-color" content="#fffffb">
+    <meta name="baidu-site-verification" content="PKEtLPjO56">
+    <link rel="dns-prefetch" href="https://fastly.jsdelivr.net/">
+
+    <meta name="keywords" content="熵增定律, Entropy Increase Law, 热力学第二定律, 熵定律, 孤立系统, 系统思维, 第一性原理思维, 二阶思维, 煮青蛙效应">
+    <meta name="description" content="熵增定律（Entropy Increase Law）说，孤立系统的熵不会减少：不与外界交换物质和能量的系统，只会沿着自发方向走向更大的熵；这也是热力学第二定律的熵表述。克劳修斯在1865年为这个量定名，并写下世界的熵趋于最大值。真正限定这条定律的是“孤立”二字——细胞、冰箱、团队这样的开放系统可以维持甚至增加内部秩序，但必须把熵排到别处。">
+<meta name="keywords" content="熵增定律, Entropy Increase Law, 热力学第二定律, 熵定律, 孤立系统, 系统思维, 第一性原理思维, 二阶思维, 煮青蛙效应">
+<meta property="og:type" content="article">
+<meta property="og:title" content="熵增定律：一切都会变乱？你漏掉了“孤立”二字">
+<meta property="og:url" content="https://www.jeffjade.com/2026/12/09/264-entropy-increase-law/index.html">
+<meta property="og:site_name" content="晚晴幽草轩">
+<meta property="og:description" content="熵增定律（Entropy Increase Law）说，孤立系统的熵不会减少：不与外界交换物质和能量的系统，只会沿着自发方向走向更大的熵；这也是热力学第二定律的熵表述。克劳修斯在1865年为这个量定名，并写下世界的熵趋于最大值。真正限定这条定律的是“孤立”二字——细胞、冰箱、团队这样的开放系统可以维持甚至增加内部秩序，但必须把熵排到别处。">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:image" content="https://lovejade.oss-cn-shenzhen.aliyuncs.com/熵增定律.png">
+<meta property="og:updated_time" content="2026-12-08T16:11:42.880Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="熵增定律：一切都会变乱？你漏掉了“孤立”二字">
+<meta name="twitter:description" content="熵增定律（Entropy Increase Law）说，孤立系统的熵不会减少：不与外界交换物质和能量的系统，只会沿着自发方向走向更大的熵；这也是热力学第二定律的熵表述。克劳修斯在1865年为这个量定名，并写下世界的熵趋于最大值。真正限定这条定律的是“孤立”二字——细胞、冰箱、团队这样的开放系统可以维持甚至增加内部秩序，但必须把熵排到别处。">
+<meta name="twitter:image" content="https://lovejade.oss-cn-shenzhen.aliyuncs.com/熵增定律.png">
+<meta name="twitter:creator" content="@MarshalXuan">
+
+    
+    <link rel="alternative" href="/atom.xml" title="晚晴幽草轩" type="application/atom+xml">
+    
+    
+    <link rel="icon" href="/favicons/favicon.ico">
+    
+    
+    <link rel="apple-touch-icon" href="/favicons/favicon.ico">
+    <link rel="apple-touch-icon-precomposed" href="/favicons/favicon.ico">
+    
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#009ad6">
+    <link rel="dns-prefetch" href="https://fastly.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+
+    <link href="https://fastly.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="https://fastly.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/gitalk@1.7.2/dist/gitalk.min.css">
+    <link rel="stylesheet" href="/css/style.css?0831">
+
+    <link rel="preload" href="https://fastly.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js" as="script">
+    <link rel="preload" href="https://fastly.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js" as="script">
+    <link rel="preload" href="https://fastly.jsdelivr.net/gh/bootcdn/BootCDN/ajax/libs/echo.js/1.7.3/echo.min.js" as="script">
+
+    <link rel="prefetch" href="//tjs.sjs.sinajs.cn/open/api/js/wb.js" as="script">
+    <script src="https://fastly.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js"></script>
+    <script src="https://fastly.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+    <script src="https://fastly.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js"></script>
+    <script type="application/ld+json">
+      {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "publisher": {
+              "@type": "Organization",
+              "name": "晚晴幽草轩",
+              "url": "https://www.jeffjade.com/",
+              "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.jeffjade.com/favicon.png"
+              }
+          },
+          "url": "https://www.jeffjade.com/",
+          "image": {
+              "@type": "ImageObject",
+              "url": "https://www.thebettersites.com/images/HorizontalScroll/jeffjade.png",
+              "width": 1664,
+              "height": 936
+          },
+          "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://www.jeffjade.com/"
+          },
+          "description": "晚晴幽草轩；名字取自：“天意怜幽草，人间重晚晴”。专注互联网开发（Web 大前端、快应用、小程序），以及分享优质网站、AI 应用、效率工具、心得感悟等内容。"
+      }
+    </script>
+    <script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({
+        google_ad_client: "ca-pub-8586652723015758",
+        enable_page_level_ads: true
+      });
+    </script>
+    <script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
+    <script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script>
+</head></html>
+  <body>
+    <header>
+      <div>
+		
+			<div id="textlogo">
+				<h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1>
+				<h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2>
+			</div>
+			<div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单">
+			</a></div>
+			<nav class="animated">
+				<ul>
+					<ul>
+					 
+						<li><a href="/" class="">Home</a></li>
+					
+						<li><a href="/nicelinks" class="">Links</a></li>
+					
+						<li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li>
+					
+						<li><a href="/archives" class="">Archives</a></li>
+					
+						<li><a href="/about-me" class="">About</a></li>
+					
+					<li>
+ 					
+					<form class="search" action="//google.com/search" method="get" accept-charset="utf-8">
+						<label>Search</label>
+						<input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search">
+						<input type="hidden" name="q" value="site:www.jeffjade.com">
+					</form>
+					
+					</li>
+				</ul>
+			</ul></nav>
+</div>
+    </header>
+    <div id="container">
+      <div id="main" class="post" itemscope itemprop="blogPost">
+  
+	<article itemprop="articleBody">
+		<header class="article-info clearfix">
+  <h1 itemprop="name">
+    
+      <a href="/2026/12/09/264-entropy-increase-law/" class="title=&quot;熵增定律：一切都会变乱？你漏掉了“孤立”二字&quot;" itemprop="url">熵增定律：一切都会变乱？你漏掉了“孤立”二字</a>
+    
+  </h1>
+  <p class="article-author">By
+       
+		<a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a>
+		
+  </p><p class="article-time">
+    <time datetime="2026-12-09T12:20:00.000Z" itemprop="datePublished"> 发表于 2026-12-09</time>
+
+  </p>
+</header>
+	<div class="article-content">
+		
+		<p>熵增定律（Entropy Increase Law）说，孤立系统的熵不会减少：不与外界交换物质和能量的系统，只会沿着自发方向走向更大的熵；这也是热力学第二定律的熵表述。克劳修斯在1865年为这个量定名，并写下世界的熵趋于最大值。真正限定这条定律的是“孤立”二字——细胞、冰箱、团队这样的开放系统可以维持甚至增加内部秩序，但必须把熵排到别处。</p>
+<a id="more"></a>
+<p><img src="https://lovejade.oss-cn-shenzhen.aliyuncs.com/熵增定律.png" alt="熵增定律：为什么秩序不是财产，而是一股流？"></p>
+<blockquote>
+<p><strong>类别</strong>：定律<br><strong>类型</strong>：热力学第二定律的熵表述<br><strong>起源</strong>：克劳修斯1865年为“熵”定名并提出熵增表述；方向由克劳修斯（1850）和 W. Thomson（1851—1852）先后给出<br><strong>别名</strong>：热力学第二定律；熵定律；熵增</p>
+</blockquote>
+<blockquote>
+<p><strong>快速回答</strong> — <strong>熵增定律</strong>（Entropy Increase Law）说，孤立系统的熵不会减少：不与外界交换物质和能量的系统，只会沿着自发方向走向更大的熵；这也是热力学第二定律的熵表述。克劳修斯在1865年为这个量定名，并写下世界的熵趋于最大值。真正限定这条定律的是“孤立”二字——细胞、冰箱、团队这样的开放系统可以维持甚至增加内部秩序，但必须把熵排到别处。</p>
+</blockquote>
+<h2 id="什么是熵增定律？"><a href="#什么是熵增定律？" class="headerlink" title="什么是熵增定律？"></a>什么是熵增定律？</h2><p>熵增定律是说，孤立系统的熵永不减少：每一次自发变化都让它上升，最多保持不变；而这本账要连系统与它交换的对象一起算。</p>
+<blockquote>
+<p>世界的能量是恒定的。世界的熵趋于最大值。</p>
+</blockquote>
+<p>这是克劳修斯1865年论文的结尾两句。德文原文是 “Die Energie der Welt ist constant. Die Entropie der Welt strebt einem Maximum zu.”，英文引用常把 Welt 译作“宇宙”。熵是一个状态函数：在温度 T 下可逆地给物体输入一小份热量，它的熵就增加这份热量除以 T。克劳修斯在同一篇论文里给它命名，取自希腊语 ἐν τροπή（“转变”），并有意让这个词的读音接近 energy（能量）。</p>
+<p>这条定律禁止的是总量下降。一杯热咖啡变凉，它失去的热量让房间的熵增加，增量超过咖啡本身熵的减少。洗好的牌不会自己排回顺序。方向不是一只把世界推向混乱的手，而是一种计数：像“均匀混合”这样的宏观状态，背后对应的微观排列比“彼此分开”多出无数倍，所以一个在可能性里游走的系统，几乎总出现在名单上人最多的那一头。玻尔兹曼把这件事变成一个度量——熵随微观状态数的对数增长——刻在维也纳他墓碑上的关系式 S = k log W，说的就是这件事。</p>
+<h3 id="熵增定律的三层理解"><a href="#熵增定律的三层理解" class="headerlink" title="熵增定律的三层理解"></a>熵增定律的三层理解</h3><ul>
+<li><strong>入门</strong>：热饮会变凉，没人照看的房间会乱，雨里的纸会烂。一个提示：对任何你要依赖的变化，先问一句——没人推的时候，它往哪边走？</li>
+<li><strong>实践</strong>：用这条定律之前，先画出边界，再列出穿过边界的东西。只要有能量或物质进出，问题就不是“它会不会衰退”，而是“维持现在的秩序，靠哪一股流来付账”。把维护当作账单来拨款；在画出流之前，把所有“零损耗”的承诺当作越界声明。</li>
+<li><strong>进阶</strong>：方向是统计性的，不是力学的。微观定律对时间可逆，箭头来自计数，所以定律讲的是平均，个别涨落可以逆着走——下面那次擦除实验里，就有单次运行反而吸热，而平均值始终没有越过下限。开放系统可以在耗散能量的同时长出有序结构（普利高津的耗散结构，1977年诺贝尔化学奖），但前提是流一直在。<a href="https://meta.niceshare.site/zh/thinking/first-principles-thinking" target="_blank" rel="noopener">第一性原理思维</a>就是从这套计数里推出方向，而不是背口号。</li>
+</ul>
+<h2 id="起源"><a href="#起源" class="headerlink" title="起源"></a>起源</h2><p>这条定律出自一个工程问题：一定量的热，最多能做出多少功？1824年，法国工程师卡诺（Sadi Carnot）出版了《Réflexions sur la puissance motrice du feu et sur les machines propres à développer cette puissance》（巴黎：Bachelier，1824）。他的答案是：最大功只由两个温度决定，与工作物质无关，任何流体或机构都做不过这个上限。他推导时还在用“热质”——把热当成一种流体——而结论活过了这套理论。</p>
+<p>1850年，克劳修斯在《Annalen der Physik》第79卷第368–397页和第500–524页发表《Ueber die bewegende Kraft der Wärme und die Gesetze, welche sich daraus für die Wärmelehre selbst ableiten lassen》，第一次给第二定律打下精确基础，并在后来的表述里留下那句至今常被引用的公理：热不会自行从冷体传到热体。支撑这条限制的那个量，出现在他19世纪50年代的论文里；1865年，他给它定名“熵”，并解释说：取自希腊语的名称可以原封不动进入各种语言，而且这个词应当与 energy 相像。同一篇论文在第400页以本文开头引用的那两句话收尾。</p>
+<p>更早的时候，威廉·汤姆孙（后来的开尔文勋爵）从另一个方向得到了同一条限制。1851年，他从热的动力理论出发论证：若不伴随其他变化，人无法靠把物质冷却到比周围环境更低的温度来获得机械功。1852年4月19日，他在爱丁堡皇家学会宣读《On a Universal Tendency in Nature to the Dissipation of Mechanical Energy》（同年10月发表于《Philosophical Magazine》），把它写成一种世界趋势：“目前物质世界中存在一种普遍的机械能耗散趋势”，而在无生命的过程中，这种耗散无法完全复原。宇宙缓慢滑向最终均匀状态的那幅图景，后来得名“热寂”。</p>
+<p>1877年，玻尔兹曼在《Wiener Berichte》第76卷第373–435页发表《Über die Beziehung zwischen dem zweiten Hauptsatze der mechanischen Wärmetheorie und der Wahrscheinlichkeitsrechnung respektive den Sätzen über das Wärmegleichgewicht》。他给出的熵是一种计数：一个宏观状态能被越多分子排列产生，它就越可能；孤立系统于是漂向最可能的状态。现代形式的 S = k log W 并不是他写的——《斯坦福哲学百科全书》指出，尽管如此，它还是被刻在他维也纳的墓碑上——而这个公式抓住的正是他的本意：熵是一个“方式数”的对数。</p>
+<p>到1928年，这个方向已经成了物理学家手里最可信的陈述。爱丁顿在《The Nature of the Physical World》（剑桥大学出版社，1928）第74–75页写道：</p>
+<blockquote>
+<p>熵总是增加——也就是热力学第二定律——我想，在自然定律中占据最高位置。如果有人指出，你心爱的宇宙理论与麦克斯韦方程不符——那对麦克斯韦方程更糟。如果观测与它矛盾——好吧，实验家偶尔也会出错。但如果你的理论违反了热力学第二定律，我帮不了你；除了在深深的羞愧中崩塌，别无出路。</p>
+</blockquote>
+<h2 id="核心要点"><a href="#核心要点" class="headerlink" title="核心要点"></a>核心要点</h2><p>下面四条，让这条定律保持可用：先画边界，把熵当作计数而不是乱，为维持秩序的流付账，以及承认信息自身也要为擦除缴费。</p>
+<ol>
+<li><p><strong>引用定律之前，先画出边界</strong><br>定律的保证属于“孤立”的整体，而人们拿它说事的大多数系统并不孤立。保温瓶接近孤立；地球不是，阳光进来、红外出去；公司也不是，钱、人和注意力都穿过它的边界。把边界写下来，再列出穿过它的东西。只要有东西穿过，单靠定律推不出里面会发生什么，你需要流，而<a href="https://meta.niceshare.site/zh/thinking/systems-thinking" target="_blank" rel="noopener">系统思维</a>就是跟踪流的功夫。</p>
+</li>
+<li><p><strong>把熵当作计数，而不是乱</strong><br>熵是状态的属性，不是整洁度的属性。克劳修斯把它的变化写成热量除以温度；玻尔兹曼数的是同一个宏观样子背后的微观排列。两种气体无声无息地混合，熵在上升；晶体从溶液里长出来，把自己排得整整齐齐，同时把热量放给周围，替这份秩序付账。当“乱”和计数打架时，信计数。</p>
+</li>
+<li><p><strong>开放系统的秩序，用流来买</strong><br>开放系统把熵排到外面，就能维持内部低熵。薛定谔在《生命是什么》（剑桥大学出版社，1944）里写：“有机体以负熵为食”；他后来补充，更准确的说法是自由能。冰箱只有马达在转，才能把热从冷处搬到热处。普利高津的耗散结构——从下方加热的液体里那些规则的对流胞——是实验室版本：他1977年诺贝尔奖的颁奖词强调，这类结构只在与环境交换的前提下存在。流一停，秩序跟着走。维护是一个速率，而复利增长就是速率的算术：一次次小投入或一次次小遗漏，决定长期结果。</p>
+</li>
+<li><p><strong>连擦除也要缴税</strong><br>兰道尔（Rolf Landauer）1961年论证：任何逻辑不可逆的操作——输出无法还原输入的操作，比如把一位存储器复位——至少要放出 kT ln 2 的热量，300 K 时约 3 × 10⁻²¹ 焦耳（《IBM Journal of Research and Development》第5卷第3期，第183–191页）。麦克斯韦妖的现代版本就是这样被了结的：妖记下的笔记迟早要擦掉。<a href="https://meta.niceshare.site/zh/thinking/second-order-thinking" target="_blank" rel="noopener">二阶思维</a>负责抓住这笔账，因为删除记录的代价，属于那件必须记录的事。</p>
+</li>
+</ol>
+<h2 id="应用场景"><a href="#应用场景" class="headerlink" title="应用场景"></a>应用场景</h2><p>只有在指得出边界和各股流的地方，这条定律才有用；带到别处，它只是装饰。</p>
+<h3 id="把维护当作流来拨款，而不是当作性格"><a href="#把维护当作流来拨款，而不是当作性格" class="headerlink" title="把维护当作流来拨款，而不是当作性格"></a>把维护当作流来拨款，而不是当作性格</h3><p>练习、整洁的桌面、健康的腰背，都更像冰箱而不是冷冻柜：只有东西在运转，它才保持“冷”。把“我要更有毅力”换成两个问题：定期输入是什么，什么时候运行？把你会真正重复的最小版本放进日历，每周一次。</p>
+<h3 id="给每个有序系统配一条排放例行程序"><a href="#给每个有序系统配一条排放例行程序" class="headerlink" title="给每个有序系统配一条排放例行程序"></a>给每个有序系统配一条排放例行程序</h3><p>能长期保持质量的团队，通常都有一条固定的排放程序：分诊时段、缺陷清理、文档修剪日。挑最小的那件事，给它一个负责人和一个固定时段，然后观察混乱是否真的在离开系统。这些不是物理，而是物理要求的那股流。</p>
+<h3 id="先算物理下限，再承诺效率"><a href="#先算物理下限，再承诺效率" class="headerlink" title="先算物理下限，再承诺效率"></a>先算物理下限，再承诺效率</h3><p>答应目标之前，先算边界。热机理想上限是 1 − Tc/Th，两个温度用开尔文。在 300 K 擦除一个比特，下限是 kT ln 2，约 3 × 10⁻²¹ 焦耳。低于下限的报价，要么是报错了，要么在回答另一个问题——问清楚是哪一个。</p>
+<h3 id="每季度审计一次边界"><a href="#每季度审计一次边界" class="headerlink" title="每季度审计一次边界"></a>每季度审计一次边界</h3><p>当一种说法是“我们在衰退”或“下滑不可避免”时，先列出穿过边界的东西：现金、用户、知识、休息。只要有流，未来就是管理问题，不是判决。如果系统真的封闭，就为漂移做计划——并在漂移替你做决定之前，先把某扇门打开。</p>
+<h2 id="经典案例"><a href="#经典案例" class="headerlink" title="经典案例"></a>经典案例</h2><p>对这条定律最干净的现代检验，用的不是蒸汽机，而是一位内存和一个水里的微粒。它背后的问题很老：1867年12月11日，麦克斯韦在写给泰特（Peter Guthrie Tait）的信里设想了一个小小的看门者，把快分子和慢分子分开，似乎凭空造出温差；1871年，他把这个设想写进《Theory of Heat》；1874年，威廉·汤姆孙在《Nature》上给出了“妖”这个称呼。兰道尔1961年的下限指出漏洞在哪里合上：擦掉妖的笔记不可能是免费的。2012年，里昂高等师范学校的一支团队与奥格斯堡、凯撒斯劳滕的同行一起，把这个价钱量了出来。</p>
+<p>Antoine Bérut、Artak Arakelyan、Artyom Petrosyan、Sergio Ciliberto、Raoul Dillenschneider 和 Eric Lutz 用光镊制造的双势阱困住一颗半径约1微米的二氧化硅微粒。声光偏转器以10 kHz在相距约1微米的两个位置之间切换1024纳米的激光，微粒于是看到两个阱：左边记作0，右边记作1。擦除时，势垒从约8 kT 降到约2.2 kT，移动台面产生拖曳力把势阱倾斜，使每一次运行不管从哪里出发都落在同一个阱里，然后再把势垒升回去。擦除时长 τ 逐次变化。</p>
+<p>结果才是重点。每次擦除的平均散热随 τ 增大而下降，在长周期极限下饱和于兰道尔下限 kT ln 2——室温下约 3 × 10⁻²¹ 焦耳。对数据的双参数拟合给出渐近值0.72 kT，理论值是0.693 kT，有限时间多出来的部分大致按 1/τ 下降。这项实验发表在《Nature》第483卷第187–189页（2012），DOI 10.1038/nature10872；上面的数字来自三位作者后来的一份长文（arXiv:1503.06537），它描述的是同一次实验，并提到：最后升起势垒时，微粒偶尔会逃出来，所以成功率低于100%。单条轨迹有时耗散低于下限，还有少数反而吸热——涨落会这样——但平均值从未越线。这就是穿上现代外衣的定律：它不禁止秩序，只对删除收税，而账总是要收的。</p>
+<p>边界说明就是这套装置本身。一颗微粒、一个比特、一个温度、多次运行的平均值：下限说的是平均，不是任何一次具体擦除。它不能给数据中心或档案柜定价，也不能把算式搬进一段关系或一个团队。抵制方案的团队不是微粒，0.72 kT 也不是管理指标。</p>
+<h2 id="边界与失效场景"><a href="#边界与失效场景" class="headerlink" title="边界与失效场景"></a>边界与失效场景</h2><p>这条定律被误用在三个方向：当作开放系统的末日预言，当作“乱”的同义词，以及当作聪明可以赖掉的债。</p>
+<p>第一条边界是“孤立系统”这个前提。地球不孤立，地球上的生命靠从阳光或食物中取用自由能、再排出废热来维持秩序——这就是薛定谔描绘、普利高津学派推广的那本账。公司、城市、家庭同样是开放系统。不画出边界、不指出哪股流没被拨款，就宣称“我们的组织正因熵而死”，那是穿着实验室白大褂的比喻。检验很简单：画出边界，列出穿过它的东西，说出哪股流没有被付钱。如果说不出来，定律并没有被应用——你面对的是一个管理问题，这是另一种、也更好处理的诊断。</p>
+<p>第二条边界是词义。熵数的是微观排列，量的是能量散开的程度；它不是“乱”，也不在乎一个房间在家长眼里是什么样。一块整齐的冰，比同样多的水散开时熵更低，但结冰放出的热量让周围的熵增加得更多。当账本和眼睛打架时，账本赢。如果你想争论的是整洁，就用整洁去争论。</p>
+<p>第三条边界是一种误用模式：宿命论，或它的镜像——励志式夸大。“一切都会衰退，何必费劲”漏掉了本可以拨款的流；“我们要战胜熵”漏掉了账单。定律不给时间表，不给反派，也不给战略。它只留下一个值得保留的问题：这里的秩序由哪股流付账，混乱又排到哪里去？<a href="https://meta.niceshare.site/zh/effects/boiling-frog-effect" target="_blank" rel="noopener">煮青蛙效应</a>就是无维护版本从内部看的样子：慢到没人把它叫作衰退，直到阈值被跨过。</p>
+<h2 id="常见误区"><a href="#常见误区" class="headerlink" title="常见误区"></a>常见误区</h2><p>三种复述，会把边界条款变成口号，把计数变成情绪，把聪明变成漏洞。</p>
+<h3 id="定律说一切都会不断衰退"><a href="#定律说一切都会不断衰退" class="headerlink" title="定律说一切都会不断衰退"></a>定律说一切都会不断衰退</h3><p>它说的是孤立系统的熵永不下降。开放系统——冰箱、细胞、一个街区——可以在把熵排出去的同时维持甚至增加秩序，而且每天都在这样做。任何具体事物的衰退都以它的边界和流为条件，不是物理学的判决。预言命运之前，先画边界。</p>
+<h3 id="熵就是乱"><a href="#熵就是乱" class="headerlink" title="熵就是乱"></a>熵就是乱</h3><p>熵是状态函数：随热量除以温度增长；按玻尔兹曼的读法，随一个状态背后的微观排列数增长。两种气体混合时看不出乱，熵却在上升；水结成有序的冰，总熵仍在上升，因为热量离开了。把“乱”当作教学比喻可以，但它的射程很短；算账时用计数。</p>
+<h3 id="足够聪明的机器可以绕开这笔税"><a href="#足够聪明的机器可以绕开这笔税" class="headerlink" title="足够聪明的机器可以绕开这笔税"></a>足够聪明的机器可以绕开这笔税</h3><p>这正是麦克斯韦妖的许诺，而擦除就是它的终点。记录观测的内存迟早要复位，而复位是逻辑不可逆的：兰道尔下限把代价定在每比特不低于 kT ln 2，2012年的微粒实验测到，慢周期下均值基本就落在那里。单次运行可以低于下限，平均值不能。更聪明地选择擦除哪些比特会改变账单，不会取消账单。</p>
+<h2 id="相关概念"><a href="#相关概念" class="headerlink" title="相关概念"></a>相关概念</h2><p>六个邻居：两套关于系统与速率的框架，两个不让类比偷懒的思维习惯，以及两条关于变化如何缓慢到来的提醒。</p>
+<ul>
+<li><p><strong>系统思维</strong><br>存量、流量与边界。在熵增定律对一个系统开口之前，系统思维先问：什么穿过了它的边界？一个画线，一个给泄漏定价。</p>
+</li>
+<li><p><strong>复利增长</strong><br>速率作用于自身。维护和荒废都会复利：重复的小投入把系统托住，重复的小遗漏让它下滑，长期结果属于给那股流拨款的人。</p>
+</li>
+<li><p><strong>煮青蛙效应</strong><br>缓慢而无人察觉的漂移。失去维护的系统是逐渐跨过阈值的，所以这条定律的失效通常不会报警。</p>
+</li>
+<li><p><strong>盖尔定律</strong><br>能运转的复杂系统，从能运转的简单系统长出来。秩序由可用的部件拼装和维护，从来不是被宣布出来的。</p>
+</li>
+<li><p><strong>二阶思维</strong><br>后果的后果。今天的维护决策，决定下一期的衰退或更新速度——熵的账单就出现在这道算术里。</p>
+</li>
+<li><p><strong>第一性原理思维</strong><br>推导，而不是借用。卡诺上限和 kT ln 2 下限都是第一性原理的答案；关于衰退的口号算不出数。</p>
+</li>
+</ul>
+<h2 id="一句话总结"><a href="#一句话总结" class="headerlink" title="一句话总结"></a>一句话总结</h2><blockquote>
+<p>秩序不是一份财产，而是一股流。画出边界，付清维护费，然后接受宇宙留下找零。</p>
+</blockquote>
+	</div>
+		<reward-service></reward-service>
+    <div id="wechat-public-number" style="width: 100%;display: flex;justify-content: center;flex-direction: column;align-items: center">
+  <hr>
+  <div id="wechat-public-number" style="width: 100%;display: flex;justify-content: center;flex-direction: column;align-items: center;margin-bottom: 2rem">
+    <img style="width: 256px;min-width: 200px !important" src="https://lovejade.oss-cn-shenzhen.aliyuncs.com/wechat-article-qrcode.jpg" alt="静晴轩 ~ 晚晴幽草轩">
+    <div style="padding: 0  1rem 1.5rem 1rem;text-align: center;line-height: 1.5rem"><strong>个人微信公众号</strong>：<a href="https://www.jeffjade.com/?utm_source=jeffjade.com">晚晴幽草轩</a>；名字取自：“天意怜幽草，人间重晚晴”。<br>专注互联网开发（Web 大前端、快应用、小程序），以及分享优质网站、AI 应用、效率工具、心得感悟等内容。
+    </div>
+  </div>
+<div></div></div>
+    <div id="cc-copyright" class="cc-content">
+    <h3>文档信息</h3>
+    <ul>
+      <li>版权声明：知识共享署名-非商业性使用-禁止演绎<a rel="license" target="_blank" href="http://creativecommons.org/licenses/by-nc-nd/3.0/">（创意共享3.0许可证）</a></li>
+      <li>文章出处：<a href="http://www.jeffjade.com" title="晚晴幽草轩">晚晴幽草轩</a></li>
+      <li>发表日期：<time datetime="2026-12-09T12:20:00.000Z" itemprop="datePublished">2026-12-09</time></li>
+      <li>社交媒体：
+        <a href="http://weibo.com/jeffjade" target="_blank" class="icon-weibo" title="微博"></a>
+        <a href="https://github.com/nicejade" target="_blank" class="icon-github" title="github"></a>
+        <a href="https://twitter.com/MarshalXuan" target="_blank" class="icon-twitter" title="twitter"></a>
+        <a href="https://www.facebook.com/nice.jade.yang" target="_blank" class="icon-facebook" title="facebook"></a>
+      </li>
+    </ul>
+</div>
+		<footer class="article-footer clearfix">
+<div class="article-catetags">
+
+<div class="article-categories">
+  <span></span>
+  <a class="article-category-link" href="/categories/Thought/">Thought</a>
+</div>
+
+
+  <div class="article-tags">
+  
+  <span></span> <a href="/tags/Thought/">Thought</a><a href="/tags/Share/">Share</a>
+  </div>
+
+</div>
+
+	<div class="article-share" id="share">
+	
+	  <div data-url="https://www.jeffjade.com/2026/12/09/264-entropy-increase-law/" data-title="熵增定律：一切都会变乱？你漏掉了“孤立”二字 | 晚晴幽草轩" data-tsina="jeffjade" class="share clearfix">
+	  </div>
+	
+	</div>
+
+
+</footer>
+	</article>
+	<nav class="article-nav clearfix">
+ 
+
+<div class="next">
+<a href="/2026/12/08/263-bandwagon-effect/" title="从众效应：为什么别人都在做，你就觉得它是对的？">
+ <strong>下一篇：</strong><br> 
+ <span>从众效应：为什么别人都在做，你就觉得它是对的？
+</span>
+</a>
+</div>
+
+</nav>
+	<hr>
+<div id="gitalk-container"></div>
+</div>
+      <div class="openaside"><a class="navbutton" href="#" title="显示侧边栏"></a></div>
+
+  <div id="toc" class="toc-aside">
+  <strong class="toc-title">文章目录</strong>
+ 
+ <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#什么是熵增定律？"><span class="toc-number">1.</span> <span class="toc-text">什么是熵增定律？</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#熵增定律的三层理解"><span class="toc-number">1.1.</span> <span class="toc-text">熵增定律的三层理解</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#起源"><span class="toc-number">2.</span> <span class="toc-text">起源</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#核心要点"><span class="toc-number">3.</span> <span class="toc-text">核心要点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#应用场景"><span class="toc-number">4.</span> <span class="toc-text">应用场景</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#把维护当作流来拨款，而不是当作性格"><span class="toc-number">4.1.</span> <span class="toc-text">把维护当作流来拨款，而不是当作性格</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#给每个有序系统配一条排放例行程序"><span class="toc-number">4.2.</span> <span class="toc-text">给每个有序系统配一条排放例行程序</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#先算物理下限，再承诺效率"><span class="toc-number">4.3.</span> <span class="toc-text">先算物理下限，再承诺效率</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#每季度审计一次边界"><span class="toc-number">4.4.</span> <span class="toc-text">每季度审计一次边界</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#经典案例"><span class="toc-number">5.</span> <span class="toc-text">经典案例</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#边界与失效场景"><span class="toc-number">6.</span> <span class="toc-text">边界与失效场景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#常见误区"><span class="toc-number">7.</span> <span class="toc-text">常见误区</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#定律说一切都会不断衰退"><span class="toc-number">7.1.</span> <span class="toc-text">定律说一切都会不断衰退</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#熵就是乱"><span class="toc-number">7.2.</span> <span class="toc-text">熵就是乱</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#足够聪明的机器可以绕开这笔税"><span class="toc-number">7.3.</span> <span class="toc-text">足够聪明的机器可以绕开这笔税</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#相关概念"><span class="toc-number">8.</span> <span class="toc-text">相关概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#一句话总结"><span class="toc-number">9.</span> <span class="toc-text">一句话总结</span></a></li></ol>
+ 
+  </div>
+
+<div id="asidepart">
+<div class="closeaside"><a class="closebutton" href="#" title="隐藏侧边栏"></a></div>
+<aside class="clearfix">
+
+  <div class="linkslist">
+	<p class="asidetitle">倾情款赠</p>
+	<div style="width:100%"><img style="width:100%" src="https://lovejade.oss-cn-shenzhen.aliyuncs.com/reward-code.jpeg" alt="倾情捐赠"></div>
+</div>
+
+  <div class="wbfollow">
+	<p class="asidetitle">微博互粉</p>
+	<span class="sidebar-top-tip">亦可点击 Enter 键隐藏侧边栏</span>
+	<iframe width="100%" height="119" class="share_self" frameborder="0" scrolling="no" src="//widget.weibo.com/weiboshow/index.php?language=&width=0&height=119&fansRow=2&ptype=0&speed=0&skin=3&isTitle=1&noborder=1&isWeibo=0&isFans=0&uid=3235949794&verifier=5c6bff53&colors=f0f0f0,fff,666666,0082cb,ecfbfd&dpc=1"></iframe>
+</div>
+
+  <div class="widget-wrap linkslist">
+    <h3 class="widget-title asidetitle">近期文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/09/264-entropy-increase-law/">熵增定律：一切都会变乱？你漏掉了“孤立”二字</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/08/263-bandwagon-effect/">从众效应：为什么别人都在做，你就觉得它是对的？</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/16/262-learned-helplessness/">习得性无助：为什么控制权回来了，人还是不再尝试？</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/15/261-ikea-effect/">宜家效应：为什么自己参与做的东西，总觉得更值钱？</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/09/260-sunk-cost-fallacy/">越舍不得止损，越会亏得更多｜一文看懂沉没成本谬误</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/09/259-anchoring-effect/">锚定效应：你看到的第一个数字，正在悄悄影响你的判断</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/08/254-boiling-frog-effect/">煮青蛙效应：为什么缓慢的恶化，总被当成新的正常？</a>
+          </li>
+        
+          <li>
+            <a href="/2026/11/06/256-56-abilities-system/">56 项底层能力：道为心、法为脑、术为手、器为身</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-03-27-http-https/">Http和Https的区别</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-03-28-thought-weishang/">微商已死(转载)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-08-thought-basying-and-living/">Get Busy Living, Or Get Busy Dying</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-01-thought-do/">做，还是不做？做！</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  <div class="categorieslist">
+	<p class="asidetitle">云轩分类</p>
+		<ul>
+		
+		  
+			<li><a href="/categories/Android/" title="Android">Android<sup>9</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/Effects/" title="Effects">Effects<sup>7</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/Front-End/" title="Front-End">Front-End<sup>60</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/Health/" title="Health">Health<sup>2</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/Movie/" title="Movie">Movie<sup>4</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/Program/" title="Program">Program<sup>21</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/Read/" title="Read">Read<sup>3</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/Share/" title="Share">Share<sup>23</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/Thought/" title="Thought">Thought<sup>27</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/Toss/" title="Toss">Toss<sup>28</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/Travel/" title="Travel">Travel<sup>3</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/倾城之链/" title="倾城之链">倾城之链<sup>64</sup></a></li>
+		  
+		
+		  
+			<li><a href="/categories/快应用/" title="快应用">快应用<sup>10</sup></a></li>
+		  
+		
+		</ul>
+</div>
+
+  <div class="linkslist">
+  <p class="asidetitle">轩站热度</p>
+  <!-- 
+    <font id="run_time_long"></font><br>
+    <span id="busuanzi_container_site_pv">
+      本站总访问量 <span style='color:purple' id="busuanzi_value_site_pv"></span> 次
+    </span><br>
+    <span id="busuanzi_container_site_uv">
+      本站访客人数 <span style='color:purple' id="busuanzi_value_site_uv"></span> 次
+    </span><br>
+    <span id="busuanzi_container_page_pv">
+      本文总阅读量 <span style='color:purple' id="busuanzi_value_page_pv"></span> 次
+    </span>
+   -->
+  <div id="clustrmaps-count"></div>
+  <p style="text-align:center">( Start counting from 07 / 13 / 2017 )</p>
+</div>
+
+  <div class="tagslist">
+	<p class="asidetitle">云轩标签</p>
+		<ul class="clearfix">
+		
+			
+				<li><a href="/tags/Share/" title="Share">Share<sup>137</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/倾城之链/" title="倾城之链">倾城之链<sup>63</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Thought/" title="Thought">Thought<sup>52</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Toss/" title="Toss">Toss<sup>40</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/JavaScript/" title="JavaScript">JavaScript<sup>33</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Tools/" title="Tools">Tools<sup>30</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Vue/" title="Vue">Vue<sup>19</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Efficiency/" title="Efficiency">Efficiency<sup>18</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/快应用/" title="快应用">快应用<sup>14</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/工具/" title="工具">工具<sup>13</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Android/" title="Android">Android<sup>11</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Front-End/" title="Front-End">Front-End<sup>10</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Webpack/" title="Webpack">Webpack<sup>9</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/CSS/" title="CSS">CSS<sup>9</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/NodeJs/" title="NodeJs">NodeJs<sup>8</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Effects/" title="Effects">Effects<sup>7</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Lua/" title="Lua">Lua<sup>7</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Gulp/" title="Gulp">Gulp<sup>6</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Mac/" title="Mac">Mac<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Markdown/" title="Markdown">Markdown<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/SublimeText/" title="SublimeText">SublimeText<sup>4</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Read/" title="Read">Read<sup>4</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Prettier/" title="Prettier">Prettier<sup>3</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Nice/" title="Nice">Nice<sup>3</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/npm/" title="npm">npm<sup>2</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Regex/" title="Regex">Regex<sup>2</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/小程序/" title="小程序">小程序<sup>2</sup></a></li>
+			
+		
+		</ul>
+</div>
+
+  <div class="linkslist">
+  <p class="asidetitle">云轩关注</p>
+    <ul>
+        
+          <li>
+            
+            	<a href="https://fund.lovejade.cn/?ref=jeffjade.com" target="_blank" title="生财有迹">生财有迹</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://site.lovejade.cn/?ref=jeffjade.com" target="_blank" title="倾城之链">倾城之链</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://www.thebettersites.com/?ref=jeffjade.com" target="_blank" title="清风明月轩">清风明月轩</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://share.lovejade.cn/?ref=www.jeffjade.com" target="_blank" title="玉桃文飨轩">玉桃文飨轩</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://fine.niceshare.site/?ref=www.jeffjade.com" target="_blank" title="缘知随心庭">缘知随心庭</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://forum.lovejade.cn/?ref=jeffjade.com" target="_blank" title="悠然宜想亭">悠然宜想亭</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://quickapp.lovejade.cn/?ref=jeffjade.com" target="_blank" title="静轩之别苑">静轩之别苑</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://wechat.jeffjade.com/?ref=jeffjade.com" target="_blank" title="公众号 Markdown 排版">公众号 Markdown 排版</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://markdown.lovejade.cn/?ref=jeffjade.com" target="_blank" title="在线 Markdown 编辑器">在线 Markdown 编辑器</a>
+            
+          </li>
+        
+    </ul>
+</div>
+
+  <div class="linkslist">
+  <p class="asidetitle">友情链接</p>
+    <ul>
+        
+          <li>
+            
+            	<a href="https://nice.lovejade.cn/?ref=jeffjade.com" target="_blank" title="静晴轩别苑">静晴轩别苑</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://www.lovejade.cn/?ref=jeffjade.com" target="_blank" title="幽居空谷轩">幽居空谷轩</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="http://blog.lovejade.cn/?ref=jeffjade.com" target="_blank" title="天意人间舫">天意人间舫</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://creatorsdaily.com?ref=jeffjade.com" target="_blank" title="创造者日报">创造者日报</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://www.jeffjade.com/nicelinks/#%E5%8F%8B%E6%83%85%E9%93%BE%E6%8E%A5" target="_blank" title="查看更多 &gt;&gt;">查看更多 &gt;&gt;</a>
+            
+          </li>
+        
+    </ul>
+</div>
+
+  <div class="linkslist">
+  <p class="asidetitle">好书推荐</p>
+    <ul>
+        
+          <li>
+            
+            	<a href="https://quickapp.lovejade.cn/good-book-recommendation-list/#%E5%B9%B3%E5%87%A1%E7%9A%84%E4%B8%96%E7%95%8C" target="_blank" title="浪潮之巅">浪潮之巅</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://quickapp.lovejade.cn/good-book-recommendation-list/#%E5%B9%B3%E5%87%A1%E7%9A%84%E4%B8%96%E7%95%8C" target="_blank" title="平凡的世界">平凡的世界</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://quickapp.lovejade.cn/good-book-recommendation-list/#%E4%BB%A3%E7%A0%81%E5%A4%A7%E5%85%A82" target="_blank" title="代码大全2">代码大全2</a>
+            
+          </li>
+        
+          <li>
+            
+            	<a href="https://quickapp.lovejade.cn/good-book-recommendation-list/" target="_blank" title="查看更多 &gt;&gt;">查看更多 &gt;&gt;</a>
+            
+          </li>
+        
+    </ul>
+</div>
+
+  <div class="rsspart">
+	<a href="/atom.xml" target="_blank" title="rss">RSS 订阅</a>
+</div>
+
+</aside>
+</div>
+    </div>
+    <footer><div id="footer">
+	
+	<div class="line">
+		<span></span>
+		<div class="author"></div>
+	</div>
+	
+	
+	<section class="info">
+		<p> 追求卓越，成功就会在不经意间 追上你！ <br>
+			As you think, so shall you become. </p>
+	</section>
+	 
+	<div class="social-font" class="clearfix">
+		
+		<a href="https://weibo.com/jeffjade" target="_blank" class="icon-weibo" title="微博"></a>
+		
+		
+		<a href="https://github.com/nicejade" target="_blank" class="icon-github" title="github"></a>
+		
+		
+		
+		<a href="https://twitter.com/MarshalXuan" target="_blank" class="icon-twitter" title="twitter"></a>
+		
+		
+		<a href="https://www.facebook.com/nice.jade.yang" target="_blank" class="icon-facebook" title="facebook"></a>
+		
+		
+		<a href="mailto:yunjeff@163.com" target="_blank" class="icon-email" title="Email Me"></a>
+		
+		
+		
+		
+	</div>
+		<p class="copyright">Powered by <a href="https://hexo.io/?ref=www.jeffjade.com" target="_blank" title="hexo">hexo</a> and Theme by <a href="https://github.com/wuchong/jacman" target="_blank" title="Jacman">Jacman</a> © 2026
+		
+			<a href="https://www.niceshare.site/?ref=www.jeffjade.com" target="_blank" title="晚晴幽草轩轩主">晚晴幽草轩轩主</a>
+		
+		</p>
+</div></footer>
+    <script src="https://fastly.jsdelivr.net/gh/bootcdn/BootCDN/ajax/libs/echo.js/1.7.3/echo.min.js"></script>
+
+<script type="text/javascript">
+echo.init({
+  offset: 200,
+  throttle: 250,
+  unload: false,
+  callback: function (element, op) {}
+});
+
+var AdBlockRemind = document.createElement("ad-block-remind");
+document.body.appendChild(AdBlockRemind);
+
+$(document).ready(function(){
+  console.log('Welcome To %c晚晴幽草轩','font-size:2.113em;color: #2edfa3');
+
+  $("body").append('<quickapp-deeplink brand="vivo|Weixin|Mobile|OPPO|huawei" deeplink="https://hapjs.org/app/com.graceful.sentences/browser/pages/detail"></quickapp-deeplink>');
+
+  $('.navbar').click(function(){
+    $('header nav').toggleClass('shownav');
+  });
+  var myWidth = 0;
+  function getSize(){
+    if( typeof( window.innerWidth ) == 'number' ) {
+      myWidth = window.innerWidth;
+    } else if( document.documentElement && document.documentElement.clientWidth) {
+      myWidth = document.documentElement.clientWidth;
+    };
+  };
+  var m = $('#main'),
+      a = $('#asidepart'),
+      c = $('.closeaside'),
+      o = $('.openaside');
+  var openAside = function(){
+    a.addClass('fadeOut').css('display', 'none');
+    o.css('display', 'block').addClass('fadeIn');
+    m.addClass('moveMain');
+  }
+  var closeAside = function(){
+    o.css('display', 'none').removeClass('beforeFadeIn');
+    a.css('display', 'block').removeClass('fadeOut').addClass('fadeIn');
+    m.removeClass('moveMain');
+  }
+  c.click(openAside);
+  o.click(closeAside);
+
+  document.onkeydown = function(e){
+    // 兼容FF和IE和Opera
+    var theEvent = e || window.event;
+    var code = theEvent.keyCode || theEvent.which || theEvent.charCode;
+    var isInputTextarea = document.activeElement.id === 'search' || document.activeElement.nodeName === "TEXTAREA"
+    if (code === 13 && !isInputTextarea) {
+        if( o.css('display') === 'none'){
+          openAside()
+        }else{
+          closeAside()
+        }
+        return false;
+    }
+    return true;
+  }
+
+  $(window).scroll(function(){
+    o.css("top",Math.max(80,260-$(this).scrollTop()));
+  });
+  
+        getSize();
+        if (myWidth >= 1024) {
+          // close auto-close sidebar @17-11-07
+          // c.click();
+        }
+  
+  $(window).resize(function(){
+    getSize();
+    if (myWidth >= 1024) {
+      $('header nav').removeClass('shownav');
+    }else{
+      m.removeClass('moveMain');
+      a.css('display', 'block').removeClass('fadeOut');
+      o.css('display', 'none');
+      
+      $('#toc.toc-aside').css('display', 'none');
+      
+    }
+  });
+});
+</script>
+
+
+<script type="text/javascript">
+$(document).ready(function(){
+  var ai = $('.article-content>iframe'),
+      ae = $('.article-content>embed'),
+      t  = $('#toc'),
+      ta = $('#toc.toc-aside'),
+      o  = $('.openaside'),
+      c  = $('.closeaside');
+  if(ai.length>0){
+    ai.wrap('<div class="video-container" />');
+  };
+  if(ae.length>0){
+   ae.wrap('<div class="video-container" />');
+  };
+  c.click(function(){
+    ta.css('display', 'block').addClass('fadeIn');
+  });
+  o.click(function(){
+    ta.css('display', 'none');
+  });
+  $(window).scroll(function(){
+    ta.css("top",Math.max(140,320-$(this).scrollTop()));
+  });
+});
+</script>
+
+
+
+<script type="text/javascript">
+$(document).ready(function(){
+  var $this = $('.share'),
+      url = $this.attr('data-url'),
+      encodedUrl = encodeURIComponent(url),
+      title = $this.attr('data-title'),
+      tsina = $this.attr('data-tsina'),
+      description = $this.attr('description');
+  var html = [
+  '<a href="#" class="overlay" id="qrcode"></a>',
+  '<div class="qrcode clearfix"><span>扫描二维码分享到微信朋友圈</span><a class="qrclose" href="#nothing"></a><strong>Loading...Please wait</strong><img id="qrcode-pic" data-src="//s.jiathis.com/qrcode.php?url=' + encodedUrl + '"/></div>',
+  '<a href="https://www.facebook.com/sharer.php?u=' + encodedUrl + '" class="article-share-facebook" target="_blank" title="Facebook"></a>',
+  '<a href="https://twitter.com/intent/tweet?url=' + encodedUrl + '" class="article-share-twitter" target="_blank" title="Twitter"></a>',
+  '<a href="#qrcode" class="article-share-qrcode" title="微信"><i class="fa fa-weixin"></i></a>',
+  '<a href="//service.weibo.com/share/share.php?title='+title+'&url='+encodedUrl +'&ralateUid='+ tsina +'&searchPic=true&style=number' +'" class="article-share-weibo" target="_blank" title="微博"></a>',
+  '<span title="Share to"></span>'
+  ].join('');
+  $this.append(html);
+  $('.article-share-qrcode').click(function(){
+    var imgSrc = $('#qrcode-pic').attr('data-src');
+    $('#qrcode-pic').attr('src', imgSrc);
+    $('#qrcode-pic').load(function(){
+        $('.qrcode strong').text(' ');
+    });
+  });
+});
+</script>
+
+
+
+
+
+<link href="https://fastly.jsdelivr.net/npm/fancybox@2.1.6/dist/css/jquery.fancybox.css" rel="stylesheet">
+<script async src="https://fastly.jsdelivr.net/npm/fancybox@2.1.6/dist/js/jquery.fancybox.js"></script>
+
+<script type="text/javascript">
+$(document).ready(function(){
+  $('.article-content').each(function(i){
+    $(this).find('img').each(function(){
+      if ($(this).parent().hasClass('fancybox')) return;
+      var alt = this.alt;
+      if (alt) $(this).after('<span class="caption">' + alt + '</span>');
+      var srcVal = (this.src.indexOf('blank.gif') < 0) ? this.src : $(this).attr('data-echo')
+      $(this).wrap('<a href="' + srcVal + '" title="' + alt + '" class="fancybox"></a>');
+    });
+    $(this).find('.fancybox').each(function(){
+      $(this).attr('rel', 'article' + i);
+    });
+  });
+  if($.fancybox){
+    $('.fancybox').fancybox();
+  }
+});
+</script>
+
+
+<!-- Analytics Begin -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1W3X5M7863"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-1W3X5M7863');
+</script>
+
+
+
+<script type="text/javascript">
+var _bdhmProtocol = (("https:" == document.location.protocol) ? " https://" : " https://");
+document.write(unescape("%3Cscript src='" + _bdhmProtocol + "hm.baidu.com/h.js%3Fd0ed9bb72df3b2b32bdd2274981a7d07' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<!-- Analytics End -->
+
+<!-- Totop Begin -->
+<div id="totop">
+	<a title="返回顶部"><img src="/img/scrollup.png"></a>
+	</div>
+	<!-- <script src="/js/totop.js"></script> -->
+<!-- Totop End -->
+
+<!-- MathJax Begin -->
+<!-- mathjax config similar to math.stackexchange -->
+<!-- MathJax End -->
+
+<!-- Move totop.js From totop.ejs To Here@0309 -->
+<script src="https://fastly.jsdelivr.net/npm/gitalk@1.7.2/dist/gitalk.min.js"></script>
+<script src="https://fastly.jsdelivr.net/npm/blueimp-md5@2.10.0/js/md5.min.js"></script>
+
+<script type="text/javascript">
+(function($) {
+  if (!Object.assign) {
+    Object.defineProperty(Object, "assign", {
+      enumerable: false,
+      configurable: true,
+      writable: true,
+      value: function(target, firstSource) {
+        "use strict";
+        if (target === undefined || target === null)
+          throw new TypeError("Cannot convert first argument to object");
+        var to = Object(target);
+        for (var i = 1; i < arguments.length; i++) {
+          var nextSource = arguments[i];
+          if (nextSource === undefined || nextSource === null) continue;
+          var keysArray = Object.keys(Object(nextSource));
+          for (var nextIndex = 0, len = keysArray.length; nextIndex < len; nextIndex++) {
+            var nextKey = keysArray[nextIndex];
+            var desc = Object.getOwnPropertyDescriptor(nextSource, nextKey);
+            if (desc !== undefined && desc.enumerable) to[nextKey] = nextSource[nextKey];
+          }
+        }
+        return to;
+      }
+    });
+  }
+
+  if (document.getElementById('gitalk-container')) {
+    var gitalk = new Gitalk({
+      clientID: '4bc2d1424c7939471ad4',
+      clientSecret: 'b3dc888873f473405f79f7d9394888478ba55ca4',
+      repo: 'jadeblog-backups',
+      owner: 'nicejade',
+      admin: ['nicejade'],
+      id: md5(location.pathname),
+      distractionFreeMode: false
+    })
+    gitalk.render('gitalk-container')
+  }
+
+  var clustrmapsCount = document.getElementById('clustrmaps-count')
+  if (clustrmapsCount) {
+    var clustrmapsScript = document.createElement('script')
+    clustrmapsScript.type = 'text/javascript'
+    clustrmapsScript.id = 'clustrmaps'
+    clustrmapsScript.src = '//cdn.clustrmaps.com/map_v2.js?d=ce61c9PuAmgrudP1i8MVo2i67jS4nphALli0NtL8D_c&cl=ffffff&w=a'
+    clustrmapsCount.appendChild(clustrmapsScript)
+  }
+
+  var wbScript = document.createElement('script')
+  wbScript.type = 'text/javascript'
+  wbScript.async = true
+  wbScript.charset = "utf-8"
+  wbScript.src = "//tjs.sjs.sinajs.cn/open/api/js/wb.js"
+  document.body.appendChild(wbScript)
+
+  // 为 Baidu 设置自动推送@2018-08-08
+  
+    var bp = document.createElement('script');
+    var curProtocol = window.location.protocol.split(':')[0];
+    if (curProtocol === 'https') {
+      bp.async = true;
+      bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+    }
+    else {
+      bp.async = true;
+      bp.src = '//push.zhanzhang.baidu.com/push.js';
+    }
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(bp, s);
+  
+
+  // When to show the scroll link
+  // higher number = scroll link appears further down the page
+  var upperLimit = 1000;
+
+  // Our scroll link element
+  var scrollElem = $('#totop');
+
+  // Scroll to top speed
+  var scrollSpeed = 500;
+
+  // Show and hide the scroll to top link based on scroll position
+  scrollElem.hide();
+  $(window).scroll(function () {
+      var scrollTop = $(document).scrollTop();
+      if ( scrollTop > upperLimit ) {
+          $(scrollElem).stop().fadeTo(300, 1); // fade back in
+      }else{
+          $(scrollElem).stop().fadeTo(300, 0); // fade out
+      }
+  });
+
+  // Scroll to top animation on click
+  $(scrollElem).click(function(){
+      $('html, body').animate({scrollTop:0}, scrollSpeed); return false;
+  });
+})(jQuery);
+</script>
+
+<!-- Inject service-worker@2018-01-09 -->
+<script type="text/javascript">
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker
+    .register("/service-worker.js", {scope: '/'})
+    .then(registration => console.log('SW Registration Success！Scope: ', registration.scope))
+    .catch(err => console.log('SW Registration Failed! Error: ', err));
+}
+</script>
+
+<!-- Inject Anchor.js @2018-01-14 -->
+<script type="text/javascript">
+function async(u, c) {
+  var d = document,
+    t = 'script',
+    o = d.createElement(t),
+    s = d.getElementsByTagName(t)[0];
+  o.src = u;
+  if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+  s.parentNode.insertBefore(o, s);
+}
+
+async("https://fastly.jsdelivr.net/npm/anchor-js@4.3.1/anchor.min.js", function(){
+  anchors.options = {
+    visible: 'hover',
+    placement: 'right'
+  }
+  anchors.add('#post h2, #post h3, #post h4');
+  anchors.add().remove('.intro-header h1').remove('.subheading').remove('.sidebar-container h5');
+})
+</script>
+  </body>
