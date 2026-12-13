@@ -22,7 +22,7 @@
               "@id": "https://www.jeffjade.com/"
           },
           "description": "晚晴幽草轩；名字取自：“天意怜幽草，人间重晚晴”。专注互联网开发（Web 大前端、快应用、小程序），以及分享优质网站、AI 应用、效率工具、心得感悟等内容。"
-      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2017/12/17/134-kinds-of-toss-using-puppeteer/" class="title=&quot;大前端神器安利之" puppeteer itemprop="url">大前端神器安利之 Puppeteer</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2017-12-17T03:30:00.000Z" itemprop="datePublished">发表于 2017-12-17</time></p></header><div class="article-content"><p><a href="https://github.com/GoogleChrome/puppeteer" target="_blank" rel="noopener">Puppeteer</a>(中文翻译”操纵木偶的人”) 是 Google Chrome 团队官方的无界面（Headless）Chrome 工具，它是一个 <code>Node</code> 库，提供了一个高级的 API 来控制 <a href="https://chromedevtools.github.io/devtools-protocol/" target="_blank" rel="noopener">DevTools协议上的无头版</a> Chrome 。也可以配置为使用完整（非无头）的 Chrome。<code>Chrome</code> 素来在浏览器界稳执牛耳，因此，Chrome Headless 必将成为 web 应用<strong>自动化测试</strong>的行业标杆。使用 <code>Puppeteer</code>，相当于同时具有 Linux 和 Chrome 双端的操作能力，应用场景可谓非常之多。此仓库的建立，即是尝试各种折腾使用 GoogleChrome Puppeteer；以期在好玩的同时，学到更多有意思的操作。</p><a id="more"></a><p><img src="https://image.nicelinks.site/blank.gif" alt="大前端神器安利之 Puppeteer" data-echo="https://image.lovejade.cn/%E6%98%9F%E7%A9%BA.jpg"></p><h2 id="Puppeteer-能做些什么"><a href="#Puppeteer-能做些什么" class="headerlink" title="Puppeteer 能做些什么"></a><strong>Puppeteer 能做些什么</strong></h2><p>你可以在浏览器中手动完成的大部分事情都可以使用 <code>Puppeteer</code> 完成！你可以从以下几个示例开始：</p><ul><li>生成页面的截图和PDF。</li><li>抓取SPA并生成预先呈现的内容（即“SSR”）。</li><li>从网站抓取你需要的内容。</li><li>自动表单提交，UI测试，键盘输入等</li><li>创建一个最新的自动化测试环境。使用最新的JavaScript和浏览器功能，直接在最新版本的Chrome中运行测试。</li><li>捕获您的网站的时间线跟踪，以帮助诊断性能问题。</li></ul><blockquote><p><strong>微注：</strong> 鉴于个人信息不便于提交，已设置 git 提交忽视私密配置文件；如要运行如下几个 Demo，需要手动在 <code>src/config</code> 目录下，创建 <em>secret.js</em>，格式如 <em>secretSample.js</em> 所示(🍀️)。</p></blockquote><blockquote><p><strong>备注：</strong> 鉴于 <code>Puppeteer</code> 需要 <code>Chromium</code>，但，即便处于 Science 上网的姿态， 也会遇到 Chromium 无法成功下载的问题；所以在最新的修改中，已经其替换为 <a href="https://github.com/GoogleChrome/puppeteer#puppeteer-core" target="_blank" rel="noopener">puppeteer-core</a> （默认情况下不下载 Chromium，使用时需要确保您安装的 <code>puppeteer-core</code> 版本与您要连接的浏览器兼容）。在实际使用时候，即便已然按照说明操作，但依旧会报如下错误：</p><p>Error: Chromium revision is not downloaded. Run “npm install” or “yarn install”</p><p>因此只好采取手动下载 <code>Chromium</code> 的方式解决；因此在运行此仓库时候，您需要在 <a href="https://github.com/GoogleChrome/puppeteer/blob/master/docs/api.md#" target="_blank" rel="noopener">Puppeteer API Tip-Of-Tree</a> 根据指定 Puppeteer 下载对应 Chromium，然后放置到项根目录即可（项目中已对各不同系统做了适配，国内用户可以在 <a href="https://npm.taobao.org/mirrors/chromium-browser-snapshots/" target="_blank" rel="noopener">Taobao Mirrors</a> 根据系统按需下载）（update@2019-06-02）。</p></blockquote><hr><h2 id="Puppeteer-轻松入门"><a href="#Puppeteer-轻松入门" class="headerlink" title="Puppeteer 轻松入门"></a><strong>Puppeteer 轻松入门</strong></h2><p>想要在项目中使用 <code>Puppeteer</code>，只需要运行如下命令安装即可；不过要注意的是：<code>Puppeteer</code> 至少需要 Node v6.4.0，如要使用 <strong>async / await</strong>，只有 Node v7.6.0 或更高版本才支持；另外，安装 <code>Puppeteer</code> 时，它会下载最新版本的 <strong>Chromium</strong>（〜71Mb Mac，〜90Mb Linux，〜110Mb Win），保证与 API 协同工作。</p><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">yarn add puppeteer</span><br><span class="line"># or &quot;npm i puppeteer&quot;</span><br></pre></td></tr></table></figure>
+      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="https://gainmore.ai/" class="">GainMore</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2017/12/17/134-kinds-of-toss-using-puppeteer/" class="title=&quot;大前端神器安利之" puppeteer itemprop="url">大前端神器安利之 Puppeteer</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2017-12-17T03:30:00.000Z" itemprop="datePublished">发表于 2017-12-17</time></p></header><div class="article-content"><p><a href="https://github.com/GoogleChrome/puppeteer" target="_blank" rel="noopener">Puppeteer</a>(中文翻译”操纵木偶的人”) 是 Google Chrome 团队官方的无界面（Headless）Chrome 工具，它是一个 <code>Node</code> 库，提供了一个高级的 API 来控制 <a href="https://chromedevtools.github.io/devtools-protocol/" target="_blank" rel="noopener">DevTools协议上的无头版</a> Chrome 。也可以配置为使用完整（非无头）的 Chrome。<code>Chrome</code> 素来在浏览器界稳执牛耳，因此，Chrome Headless 必将成为 web 应用<strong>自动化测试</strong>的行业标杆。使用 <code>Puppeteer</code>，相当于同时具有 Linux 和 Chrome 双端的操作能力，应用场景可谓非常之多。此仓库的建立，即是尝试各种折腾使用 GoogleChrome Puppeteer；以期在好玩的同时，学到更多有意思的操作。</p><a id="more"></a><p><img src="https://image.nicelinks.site/blank.gif" alt="大前端神器安利之 Puppeteer" data-echo="https://image.lovejade.cn/%E6%98%9F%E7%A9%BA.jpg"></p><h2 id="Puppeteer-能做些什么"><a href="#Puppeteer-能做些什么" class="headerlink" title="Puppeteer 能做些什么"></a><strong>Puppeteer 能做些什么</strong></h2><p>你可以在浏览器中手动完成的大部分事情都可以使用 <code>Puppeteer</code> 完成！你可以从以下几个示例开始：</p><ul><li>生成页面的截图和PDF。</li><li>抓取SPA并生成预先呈现的内容（即“SSR”）。</li><li>从网站抓取你需要的内容。</li><li>自动表单提交，UI测试，键盘输入等</li><li>创建一个最新的自动化测试环境。使用最新的JavaScript和浏览器功能，直接在最新版本的Chrome中运行测试。</li><li>捕获您的网站的时间线跟踪，以帮助诊断性能问题。</li></ul><blockquote><p><strong>微注：</strong> 鉴于个人信息不便于提交，已设置 git 提交忽视私密配置文件；如要运行如下几个 Demo，需要手动在 <code>src/config</code> 目录下，创建 <em>secret.js</em>，格式如 <em>secretSample.js</em> 所示(🍀️)。</p></blockquote><blockquote><p><strong>备注：</strong> 鉴于 <code>Puppeteer</code> 需要 <code>Chromium</code>，但，即便处于 Science 上网的姿态， 也会遇到 Chromium 无法成功下载的问题；所以在最新的修改中，已经其替换为 <a href="https://github.com/GoogleChrome/puppeteer#puppeteer-core" target="_blank" rel="noopener">puppeteer-core</a> （默认情况下不下载 Chromium，使用时需要确保您安装的 <code>puppeteer-core</code> 版本与您要连接的浏览器兼容）。在实际使用时候，即便已然按照说明操作，但依旧会报如下错误：</p><p>Error: Chromium revision is not downloaded. Run “npm install” or “yarn install”</p><p>因此只好采取手动下载 <code>Chromium</code> 的方式解决；因此在运行此仓库时候，您需要在 <a href="https://github.com/GoogleChrome/puppeteer/blob/master/docs/api.md#" target="_blank" rel="noopener">Puppeteer API Tip-Of-Tree</a> 根据指定 Puppeteer 下载对应 Chromium，然后放置到项根目录即可（项目中已对各不同系统做了适配，国内用户可以在 <a href="https://npm.taobao.org/mirrors/chromium-browser-snapshots/" target="_blank" rel="noopener">Taobao Mirrors</a> 根据系统按需下载）（update@2019-06-02）。</p></blockquote><hr><h2 id="Puppeteer-轻松入门"><a href="#Puppeteer-轻松入门" class="headerlink" title="Puppeteer 轻松入门"></a><strong>Puppeteer 轻松入门</strong></h2><p>想要在项目中使用 <code>Puppeteer</code>，只需要运行如下命令安装即可；不过要注意的是：<code>Puppeteer</code> 至少需要 Node v6.4.0，如要使用 <strong>async / await</strong>，只有 Node v7.6.0 或更高版本才支持；另外，安装 <code>Puppeteer</code> 时，它会下载最新版本的 <strong>Chromium</strong>（〜71Mb Mac，〜90Mb Linux，〜110Mb Win），保证与 API 协同工作。</p><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">yarn add puppeteer</span><br><span class="line"># or &quot;npm i puppeteer&quot;</span><br></pre></td></tr></table></figure>
 <p>对于如何使用 <code>Puppeteer</code>，这非常之容易；如下简易的示例，即实现了：导航到 <code>https://example.com</code> 并将截屏保存为 example.png；</p>
 <figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">const puppeteer = require(&apos;puppeteer&apos;);</span><br><span class="line"></span><br><span class="line">(async () =&gt; &#123;</span><br><span class="line">  const browser = await puppeteer.launch();</span><br><span class="line">  const page = await browser.newPage();</span><br><span class="line">  await page.goto(&apos;https://example.com&apos;);</span><br><span class="line">  await page.screenshot(&#123;path: &apos;example.png&apos;&#125;);</span><br><span class="line"></span><br><span class="line">  await browser.close();</span><br><span class="line">&#125;)();</span><br></pre></td></tr></table></figure>
 <p>更多示例可参考 <a href="https://github.com/GoogleChrome/puppeteer#usage" target="_blank" rel="noopener">GoogleChrome Puppeteer Usage</a>；在略为熟悉 <a href="https://github.com/GoogleChrome/puppeteer/blob/master/docs/api.md" target="_blank" rel="noopener">Puppeteer的 Api</a> 之后，即可用来她操纵浏览器，来为你做些你想搞的事儿；不过值得一提的是，她现在还处于开发阶段，随着版本的更替，Api 接口也有可能会跟着略有变动。<a href="https://github.com/nicejade/toss-puppeteer" target="_blank" rel="noopener">Toss Puppeteer</a>，这是在 Github 创建的一个仓库，以承载尝试使用 GoogleChrome Puppeteer 做的各种的折腾，具体如下：</p>
@@ -187,6 +187,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/14/265-structured-procrastination/">结构化拖延：把拖延变成产出的清单策略</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/09/264-entropy-increase-law/">熵增定律：一切都会变乱？你漏掉了“孤立”二字</a>
           </li>
         
@@ -203,11 +207,11 @@
           </li>
         
           <li>
-            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
+            <a href="/2026/11/09/260-sunk-cost-fallacy/">沉没成本谬误：越舍不得止损，越容易亏得更多</a>
           </li>
         
           <li>
-            <a href="/2026/11/09/260-sunk-cost-fallacy/">越舍不得止损，越会亏得更多｜一文看懂沉没成本谬误</a>
+            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
           </li>
         
           <li>
@@ -227,7 +231,11 @@
           </li>
         
           <li>
-            <a href="/2026/09/22/2015-03-28-thought-weishang/">微商已死(转载)</a>
+            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
           </li>
         
           <li>
@@ -236,14 +244,6 @@
         
           <li>
             <a href="/2026/09/22/2015-04-01-thought-do/">做，还是不做？做！</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
           </li>
         
       </ul>
@@ -287,7 +287,7 @@
 		  
 		
 		  
-			<li><a href="/categories/Thought/" title="Thought">Thought<sup>27</sup></a></li>
+			<li><a href="/categories/Thought/" title="Thought">Thought<sup>28</sup></a></li>
 		  
 		
 		  
@@ -332,7 +332,7 @@
 		<ul class="clearfix">
 		
 			
-				<li><a href="/tags/Share/" title="Share">Share<sup>137</sup></a></li>
+				<li><a href="/tags/Share/" title="Share">Share<sup>138</sup></a></li>
 			
 		
 			
@@ -340,7 +340,7 @@
 			
 		
 			
-				<li><a href="/tags/Thought/" title="Thought">Thought<sup>52</sup></a></li>
+				<li><a href="/tags/Thought/" title="Thought">Thought<sup>53</sup></a></li>
 			
 		
 			
@@ -400,19 +400,11 @@
 			
 		
 			
-				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Gulp/" title="Gulp">Gulp<sup>6</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
+				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
 			
 		
 			
@@ -420,7 +412,15 @@
 			
 		
 			
+				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
+			
+		
+			
 				<li><a href="/tags/Markdown/" title="Markdown">Markdown<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
 			
 		
 			
@@ -432,7 +432,7 @@
 			
 		
 			
-				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
+				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
 			
 		
 			
@@ -440,27 +440,27 @@
 			
 		
 			
-				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Nice/" title="Nice">Nice<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
+				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/npm/" title="npm">npm<sup>2</sup></a></li>
+				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Regex/" title="Regex">Regex<sup>2</sup></a></li>
+				<li><a href="/tags/Health/" title="Health">Health<sup>2</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/小程序/" title="小程序">小程序<sup>2</sup></a></li>
+				<li><a href="/tags/Adb/" title="Adb">Adb<sup>2</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Puppeteer/" title="Puppeteer">Puppeteer<sup>2</sup></a></li>
 			
 		
 		</ul>

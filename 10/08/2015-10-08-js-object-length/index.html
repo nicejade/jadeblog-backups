@@ -22,7 +22,7 @@
               "@id": "https://www.jeffjade.com/"
           },
           "description": "晚晴幽草轩；名字取自：“天意怜幽草，人间重晚晴”。专注互联网开发（Web 大前端、快应用、小程序），以及分享优质网站、AI 应用、效率工具、心得感悟等内容。"
-      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2015/10/08/2015-10-08-js-object-length/" class="title=&quot;JavaScript对象length&quot;" itemprop="url">JavaScript对象length</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2015-10-08T09:30:00.000Z" itemprop="datePublished">发表于 2015-10-08</time></p></header><div class="article-content"><p>前几日有在<a href="https://www.jeffjade.com/2015/09/25/2015-09-25-js-array/#">Javascript 数组操作</a>一文中稍提及了数组的 length 属性；深入一点探究，就发现 JS 这 length 确有许多难为所知的特性。这就边学边探究下这朵奇葩属性;这里边深入边记载。</p><a id="more"></a><h2 id="可变的数组-length-属性"><a href="#可变的数组-length-属性" class="headerlink" title="可变的数组 length 属性"></a>可变的数组 length 属性</h2><p>和其他大多数语言不同的是，JavaScript 数组的 length 属性是可变的，这一点需要特别注意。当 length 属性被设置得更大时，整个数组的状态事实上不会发生变化，仅仅是 length 属性变大；当 length 属性被设置得比原来小时，则原先数组中索引大于或等于 length 的元素的值全部被丢失。下面是演示改变 length 属性的例子：</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> arr = [<span class="number">12</span>, <span class="number">23</span>, <span class="number">5</span>, <span class="number">3</span>, <span class="number">25</span>, <span class="number">98</span>, <span class="number">76</span>, <span class="number">54</span>, <span class="number">56</span>, <span class="number">76</span>];</span><br><span class="line"><span class="built_in">console</span>.log(arr.length); <span class="comment">// 10</span></span><br><span class="line"></span><br><span class="line">arr.length = <span class="number">5</span>; <span class="comment">//将数组的长度减少到5，索引等于或超过5的元素被丢弃</span></span><br><span class="line">alert(arr[<span class="number">8</span>]); <span class="comment">//显示第9个元素已经变为"undefined"</span></span><br><span class="line"></span><br><span class="line">arr.length = <span class="number">10</span>; <span class="comment">//将数组长度恢复为10</span></span><br><span class="line">alert(arr[<span class="number">8</span>]); <span class="comment">//虽然长度被恢复为10，但第9个元素却无法收回，显示"undefined"</span></span><br><span class="line"></span><br><span class="line">arr[<span class="number">15</span>] = <span class="number">34</span>;</span><br><span class="line"><span class="built_in">console</span>.log(arr.length); <span class="comment">//16</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">console</span>.log(arr[<span class="number">10</span>]); <span class="comment">//undefine</span></span><br><span class="line"><span class="built_in">console</span>.log(arr.toString());</span><br><span class="line"><span class="comment">//12,23,5,3,25,98,76,54,56,76,,,,,,34</span></span><br></pre></td></tr></table></figure>
+      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="https://gainmore.ai/" class="">GainMore</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2015/10/08/2015-10-08-js-object-length/" class="title=&quot;JavaScript对象length&quot;" itemprop="url">JavaScript对象length</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2015-10-08T09:30:00.000Z" itemprop="datePublished">发表于 2015-10-08</time></p></header><div class="article-content"><p>前几日有在<a href="https://www.jeffjade.com/2015/09/25/2015-09-25-js-array/#">Javascript 数组操作</a>一文中稍提及了数组的 length 属性；深入一点探究，就发现 JS 这 length 确有许多难为所知的特性。这就边学边探究下这朵奇葩属性;这里边深入边记载。</p><a id="more"></a><h2 id="可变的数组-length-属性"><a href="#可变的数组-length-属性" class="headerlink" title="可变的数组 length 属性"></a>可变的数组 length 属性</h2><p>和其他大多数语言不同的是，JavaScript 数组的 length 属性是可变的，这一点需要特别注意。当 length 属性被设置得更大时，整个数组的状态事实上不会发生变化，仅仅是 length 属性变大；当 length 属性被设置得比原来小时，则原先数组中索引大于或等于 length 的元素的值全部被丢失。下面是演示改变 length 属性的例子：</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> arr = [<span class="number">12</span>, <span class="number">23</span>, <span class="number">5</span>, <span class="number">3</span>, <span class="number">25</span>, <span class="number">98</span>, <span class="number">76</span>, <span class="number">54</span>, <span class="number">56</span>, <span class="number">76</span>];</span><br><span class="line"><span class="built_in">console</span>.log(arr.length); <span class="comment">// 10</span></span><br><span class="line"></span><br><span class="line">arr.length = <span class="number">5</span>; <span class="comment">//将数组的长度减少到5，索引等于或超过5的元素被丢弃</span></span><br><span class="line">alert(arr[<span class="number">8</span>]); <span class="comment">//显示第9个元素已经变为"undefined"</span></span><br><span class="line"></span><br><span class="line">arr.length = <span class="number">10</span>; <span class="comment">//将数组长度恢复为10</span></span><br><span class="line">alert(arr[<span class="number">8</span>]); <span class="comment">//虽然长度被恢复为10，但第9个元素却无法收回，显示"undefined"</span></span><br><span class="line"></span><br><span class="line">arr[<span class="number">15</span>] = <span class="number">34</span>;</span><br><span class="line"><span class="built_in">console</span>.log(arr.length); <span class="comment">//16</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">console</span>.log(arr[<span class="number">10</span>]); <span class="comment">//undefine</span></span><br><span class="line"><span class="built_in">console</span>.log(arr.toString());</span><br><span class="line"><span class="comment">//12,23,5,3,25,98,76,54,56,76,,,,,,34</span></span><br></pre></td></tr></table></figure>
 <p>length 对象不仅可以显式的设置，它也有可能被隐式修改。JavaScript 中可以使用一个未声明过的变量，同样，也可以使用一个未定义的数组元素（指索引超过或等于 length 的元素），这时，length 属性的值将被设置为所使用元素索引的值加 1。例如下面的代码：</p>
 <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> arr = [<span class="number">12</span>, <span class="number">23</span>, <span class="number">5</span>, <span class="number">3</span>, <span class="number">25</span>, <span class="number">98</span>, <span class="number">76</span>, <span class="number">54</span>, <span class="number">56</span>, <span class="number">76</span>];</span><br><span class="line"><span class="built_in">console</span>.log(arr.length); <span class="comment">// 10</span></span><br><span class="line"></span><br><span class="line">arr[<span class="number">15</span>] = <span class="number">34</span>;</span><br><span class="line"><span class="built_in">console</span>.log(arr.length); <span class="comment">//16</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">console</span>.log(arr[<span class="number">10</span>]); <span class="comment">//undefine</span></span><br><span class="line"><span class="built_in">console</span>.log(arr.toString());</span><br><span class="line"><span class="comment">//12,23,5,3,25,98,76,54,56,76,,,,,,34</span></span><br></pre></td></tr></table></figure>
 <h2 id="JS-对象的-length"><a href="#JS-对象的-length" class="headerlink" title="JS 对象的 length"></a>JS 对象的 length</h2><p>在 JS 中来判断一个对象是否为数组，是需要费点周折的。但以是否具有 length 属性来衡量之，显然是不合理的。length 数组不是独有的，JS 对象也是可以用的(当然，数组也是对象的一种～数组对象)。譬如：</p>
@@ -113,10 +113,10 @@
 	<nav class="article-nav clearfix">
  
  <div class="prev">
- <a href="/2015/10/15/2015-10-15-nice-animation-collection/" title="精美动画后宫苑">
+ <a href="/2015/10/15/2015-10-16-cleaver-make-ppt/" title="Cleaver快速制作网页PPT">
   <strong>上一篇：</strong><br>
   <span>
-  精美动画后宫苑</span>
+  Cleaver快速制作网页PPT</span>
 </a>
 </div>
 
@@ -163,6 +163,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/14/265-structured-procrastination/">结构化拖延：把拖延变成产出的清单策略</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/09/264-entropy-increase-law/">熵增定律：一切都会变乱？你漏掉了“孤立”二字</a>
           </li>
         
@@ -179,11 +183,11 @@
           </li>
         
           <li>
-            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
+            <a href="/2026/11/09/260-sunk-cost-fallacy/">沉没成本谬误：越舍不得止损，越容易亏得更多</a>
           </li>
         
           <li>
-            <a href="/2026/11/09/260-sunk-cost-fallacy/">越舍不得止损，越会亏得更多｜一文看懂沉没成本谬误</a>
+            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
           </li>
         
           <li>
@@ -203,7 +207,11 @@
           </li>
         
           <li>
-            <a href="/2026/09/22/2015-03-28-thought-weishang/">微商已死(转载)</a>
+            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
           </li>
         
           <li>
@@ -212,14 +220,6 @@
         
           <li>
             <a href="/2026/09/22/2015-04-01-thought-do/">做，还是不做？做！</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
           </li>
         
       </ul>
@@ -263,7 +263,7 @@
 		  
 		
 		  
-			<li><a href="/categories/Thought/" title="Thought">Thought<sup>27</sup></a></li>
+			<li><a href="/categories/Thought/" title="Thought">Thought<sup>28</sup></a></li>
 		  
 		
 		  
@@ -308,7 +308,7 @@
 		<ul class="clearfix">
 		
 			
-				<li><a href="/tags/Share/" title="Share">Share<sup>137</sup></a></li>
+				<li><a href="/tags/Share/" title="Share">Share<sup>138</sup></a></li>
 			
 		
 			
@@ -316,7 +316,7 @@
 			
 		
 			
-				<li><a href="/tags/Thought/" title="Thought">Thought<sup>52</sup></a></li>
+				<li><a href="/tags/Thought/" title="Thought">Thought<sup>53</sup></a></li>
 			
 		
 			
@@ -376,19 +376,11 @@
 			
 		
 			
-				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Gulp/" title="Gulp">Gulp<sup>6</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
+				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
 			
 		
 			
@@ -396,7 +388,15 @@
 			
 		
 			
+				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
+			
+		
+			
 				<li><a href="/tags/Markdown/" title="Markdown">Markdown<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
 			
 		
 			
@@ -408,7 +408,7 @@
 			
 		
 			
-				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
+				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
 			
 		
 			
@@ -416,27 +416,27 @@
 			
 		
 			
-				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Nice/" title="Nice">Nice<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
+				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/npm/" title="npm">npm<sup>2</sup></a></li>
+				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Regex/" title="Regex">Regex<sup>2</sup></a></li>
+				<li><a href="/tags/Health/" title="Health">Health<sup>2</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/小程序/" title="小程序">小程序<sup>2</sup></a></li>
+				<li><a href="/tags/Adb/" title="Adb">Adb<sup>2</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Puppeteer/" title="Puppeteer">Puppeteer<sup>2</sup></a></li>
 			
 		
 		</ul>

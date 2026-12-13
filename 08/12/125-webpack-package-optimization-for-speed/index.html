@@ -22,7 +22,7 @@
               "@id": "https://www.jeffjade.com/"
           },
           "description": "晚晴幽草轩；名字取自：“天意怜幽草，人间重晚晴”。专注互联网开发（Web 大前端、快应用、小程序），以及分享优质网站、AI 应用、效率工具、心得感悟等内容。"
-      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2017/08/12/125-webpack-package-optimization-for-speed/" class="title=&quot;Webpack" itemprop="url">Webpack 打包优化之速度篇</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2017-08-12T10:00:00.000Z" itemprop="datePublished">发表于 2017-08-12</time></p></header><div class="article-content"><p>在前文 <a href="https://jeffjade.com/2017/08/06/124-webpack-packge-optimization-for-volume/" target="_blank" rel="noopener">Webpack 打包优化之体积篇</a>中，对如何减小 <code>Webpack</code> 打包体积，做了些探讨；当然，那些法子对于打包速度的提升，也是大有裨益。然而，打包速度之于<strong>开发体验</strong>和<strong>及时构建</strong>，相当重要；所以有必要对其做更为深入的研究，以便完善工作流，这就是本文存在的缘由。</p><a id="more"></a><blockquote><p><strong><span style="color: #d71345">『有则推荐』</span></strong>: 自 2017 年初，就有开始利用闲余时光，打磨个人最新作品——<a href="https://site.lovejade.cn/?from=jeffjade.com" target="_blank" rel="noopener"><strong>「倾城之链」</strong></a> ，有意将其打造成优良开放型平台，旨在云集全球优秀网站，让您更为便捷地探索互联网中那更广阔的世界；在这里，您可以轻松<strong>发现</strong>、<strong>学习</strong>、<strong>分享</strong>更多<code>有用</code>或<code>有趣</code>的事物。目前仍在不断迭代、优化中，如果您对此感兴趣，不妨先尝试一下： <a href="https://site.lovejade.cn/?from=jeffjade.com" target="_blank" rel="noopener">「倾城之链」</a>；亦十分欢迎提出您宝贵意见或建议（亦可通过微信扫，描如下小程序码进行体验）。 (Upade@2020-05-01 于深圳.南山)。</p></blockquote><p><img src="https://image.nicelinks.site/blank.gif" style="min-width: 300px" alt="小程序码 - 倾城之链" data-echo="https://image.lovejade.cn/nicelinks-miniprogram-code.jpeg?imageView2/1/w/300/h/300/interlace/1/ignore-error/1"></p><p><img src="https://image.nicelinks.site/blank.gif" alt="Webpack Package optimization" data-echo="https://image.lovejade.cn/webpack.png"></p><hr><p>随着时间的推移，<code>Webpack</code> 也在不断的优化迭代；截至目前，已经更新至 <code>v4.8.*</code>；在 <code>Webpack4</code> 这个版本，她在原有基础上，做了很多优化，也引入了颇多的新特性。在新的版本中，将获得更多模块类型及 对 <code>.mjs</code> 的支持，<strong>更好的默认值</strong>、更为简洁的<strong>模式设置</strong>、更加<strong>智能</strong>的来分割 <code>Chunk</code>，还新增的 <code>splitChunks</code> 来自定义分割代码块，诸此等等。在升级至新版 <code>Webpack</code> 的项目中，在包的<code>构建速度</code>、<code>代码块体积 &amp; 数量</code>、以及<code>运行效率</code>，都会有一个质的飞跃；关于对 <code>Webpack</code> 最新咨询与教程资源，推荐关注 <a href="https://github.com/nicejade/nice-front-end-tutorial/blob/master/tutorial/webpack-tutorial.md" target="_blank" rel="noopener">Webpack Tutorial</a>。经过诸多次尝试和探究后，已将其各种配置、优化经验，融入 <a href="https://github.com/nicejade/vue-boilerplate-template/blob/master/build/webpack.prod.conf.js" target="_blank" rel="noopener">Vue Boilerplate Template </a>中，并且附有注解说明，希望可以帮助到正准备升级优化 <code>Webpack</code> 的朋友们，当然也欢迎提出你宝贵的意见和建议(<strong>Update@2018-05-10</strong>) 。</p><hr><h2 id="减小文件搜索范围"><a href="#减小文件搜索范围" class="headerlink" title="减小文件搜索范围"></a><strong>减小文件搜索范围</strong></h2><p>在使用实际项目开发中，为了提升开发效率，很明显你会使用很多成熟第三方库；即便自己写的代码，模块间相互引用，为了方便也会使用相对路劲，或者别名(<code>alias</code>)；这中间如果能使得 <code>Webpack</code> 更快寻找到目标，将对打包速度产生很是积极的影响。于此，我们需要做的即：减小文件搜索范围，从而提升速度；实现这一点，可以有如下两法：</p><h3 id="配置-resolve-modules"><a href="#配置-resolve-modules" class="headerlink" title="配置 resolve.modules"></a><strong>配置 resolve.modules</strong></h3><p>Webpack的<code>resolve.modules</code>配置模块库（即 <em>node_modules</em>）所在的位置，在 js 里出现 <code>import &#39;vue&#39;</code> 这样不是相对、也不是绝对路径的写法时，会去 <em>node_modules</em> 目录下找。但是默认的配置，会采用向上递归搜索的方式去寻找，但通常项目目录里只有一个 <em>node_modules</em>，且是在项目根目录，为了减少搜索范围，可以直接写明 <code>node_modules</code> 的全路径；同样，对于别名(<code>alias</code>)的配置，亦当如此：</p><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">function resolve (dir) &#123;</span><br><span class="line">  return path.join(__dirname, &apos;..&apos;, dir)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">module.exports = &#123;</span><br><span class="line">  resolve: &#123;</span><br><span class="line">    extensions: [&apos;.js&apos;, &apos;.vue&apos;, &apos;.json&apos;],</span><br><span class="line">    modules: [</span><br><span class="line">      resolve(&apos;src&apos;),</span><br><span class="line">      resolve(&apos;node_modules&apos;)</span><br><span class="line">    ],</span><br><span class="line">    alias: &#123;</span><br><span class="line">      &apos;vue$&apos;: &apos;vue/dist/vue.common.js&apos;,</span><br><span class="line">      &apos;src&apos;: resolve(&apos;src&apos;),</span><br><span class="line">      &apos;assets&apos;: resolve(&apos;src/assets&apos;),</span><br><span class="line">      &apos;components&apos;: resolve(&apos;src/components&apos;),</span><br><span class="line">      // ...</span><br><span class="line">      &apos;store&apos;: resolve(&apos;src/store&apos;)</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;,</span><br><span class="line">  ...</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="https://gainmore.ai/" class="">GainMore</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2017/08/12/125-webpack-package-optimization-for-speed/" class="title=&quot;Webpack" itemprop="url">Webpack 打包优化之速度篇</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2017-08-12T10:00:00.000Z" itemprop="datePublished">发表于 2017-08-12</time></p></header><div class="article-content"><p>在前文 <a href="https://jeffjade.com/2017/08/06/124-webpack-packge-optimization-for-volume/" target="_blank" rel="noopener">Webpack 打包优化之体积篇</a>中，对如何减小 <code>Webpack</code> 打包体积，做了些探讨；当然，那些法子对于打包速度的提升，也是大有裨益。然而，打包速度之于<strong>开发体验</strong>和<strong>及时构建</strong>，相当重要；所以有必要对其做更为深入的研究，以便完善工作流，这就是本文存在的缘由。</p><a id="more"></a><blockquote><p><strong><span style="color: #d71345">『有则推荐』</span></strong>: 自 2017 年初，就有开始利用闲余时光，打磨个人最新作品——<a href="https://site.lovejade.cn/?from=jeffjade.com" target="_blank" rel="noopener"><strong>「倾城之链」</strong></a> ，有意将其打造成优良开放型平台，旨在云集全球优秀网站，让您更为便捷地探索互联网中那更广阔的世界；在这里，您可以轻松<strong>发现</strong>、<strong>学习</strong>、<strong>分享</strong>更多<code>有用</code>或<code>有趣</code>的事物。目前仍在不断迭代、优化中，如果您对此感兴趣，不妨先尝试一下： <a href="https://site.lovejade.cn/?from=jeffjade.com" target="_blank" rel="noopener">「倾城之链」</a>；亦十分欢迎提出您宝贵意见或建议（亦可通过微信扫，描如下小程序码进行体验）。 (Upade@2020-05-01 于深圳.南山)。</p></blockquote><p><img src="https://image.nicelinks.site/blank.gif" style="min-width: 300px" alt="小程序码 - 倾城之链" data-echo="https://image.lovejade.cn/nicelinks-miniprogram-code.jpeg?imageView2/1/w/300/h/300/interlace/1/ignore-error/1"></p><p><img src="https://image.nicelinks.site/blank.gif" alt="Webpack Package optimization" data-echo="https://image.lovejade.cn/webpack.png"></p><hr><p>随着时间的推移，<code>Webpack</code> 也在不断的优化迭代；截至目前，已经更新至 <code>v4.8.*</code>；在 <code>Webpack4</code> 这个版本，她在原有基础上，做了很多优化，也引入了颇多的新特性。在新的版本中，将获得更多模块类型及 对 <code>.mjs</code> 的支持，<strong>更好的默认值</strong>、更为简洁的<strong>模式设置</strong>、更加<strong>智能</strong>的来分割 <code>Chunk</code>，还新增的 <code>splitChunks</code> 来自定义分割代码块，诸此等等。在升级至新版 <code>Webpack</code> 的项目中，在包的<code>构建速度</code>、<code>代码块体积 &amp; 数量</code>、以及<code>运行效率</code>，都会有一个质的飞跃；关于对 <code>Webpack</code> 最新咨询与教程资源，推荐关注 <a href="https://github.com/nicejade/nice-front-end-tutorial/blob/master/tutorial/webpack-tutorial.md" target="_blank" rel="noopener">Webpack Tutorial</a>。经过诸多次尝试和探究后，已将其各种配置、优化经验，融入 <a href="https://github.com/nicejade/vue-boilerplate-template/blob/master/build/webpack.prod.conf.js" target="_blank" rel="noopener">Vue Boilerplate Template </a>中，并且附有注解说明，希望可以帮助到正准备升级优化 <code>Webpack</code> 的朋友们，当然也欢迎提出你宝贵的意见和建议(<strong>Update@2018-05-10</strong>) 。</p><hr><h2 id="减小文件搜索范围"><a href="#减小文件搜索范围" class="headerlink" title="减小文件搜索范围"></a><strong>减小文件搜索范围</strong></h2><p>在使用实际项目开发中，为了提升开发效率，很明显你会使用很多成熟第三方库；即便自己写的代码，模块间相互引用，为了方便也会使用相对路劲，或者别名(<code>alias</code>)；这中间如果能使得 <code>Webpack</code> 更快寻找到目标，将对打包速度产生很是积极的影响。于此，我们需要做的即：减小文件搜索范围，从而提升速度；实现这一点，可以有如下两法：</p><h3 id="配置-resolve-modules"><a href="#配置-resolve-modules" class="headerlink" title="配置 resolve.modules"></a><strong>配置 resolve.modules</strong></h3><p>Webpack的<code>resolve.modules</code>配置模块库（即 <em>node_modules</em>）所在的位置，在 js 里出现 <code>import &#39;vue&#39;</code> 这样不是相对、也不是绝对路径的写法时，会去 <em>node_modules</em> 目录下找。但是默认的配置，会采用向上递归搜索的方式去寻找，但通常项目目录里只有一个 <em>node_modules</em>，且是在项目根目录，为了减少搜索范围，可以直接写明 <code>node_modules</code> 的全路径；同样，对于别名(<code>alias</code>)的配置，亦当如此：</p><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">function resolve (dir) &#123;</span><br><span class="line">  return path.join(__dirname, &apos;..&apos;, dir)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">module.exports = &#123;</span><br><span class="line">  resolve: &#123;</span><br><span class="line">    extensions: [&apos;.js&apos;, &apos;.vue&apos;, &apos;.json&apos;],</span><br><span class="line">    modules: [</span><br><span class="line">      resolve(&apos;src&apos;),</span><br><span class="line">      resolve(&apos;node_modules&apos;)</span><br><span class="line">    ],</span><br><span class="line">    alias: &#123;</span><br><span class="line">      &apos;vue$&apos;: &apos;vue/dist/vue.common.js&apos;,</span><br><span class="line">      &apos;src&apos;: resolve(&apos;src&apos;),</span><br><span class="line">      &apos;assets&apos;: resolve(&apos;src/assets&apos;),</span><br><span class="line">      &apos;components&apos;: resolve(&apos;src/components&apos;),</span><br><span class="line">      // ...</span><br><span class="line">      &apos;store&apos;: resolve(&apos;src/store&apos;)</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;,</span><br><span class="line">  ...</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>需要额外补充一点的是，这是 Webpack2.* 以上的写法。在 1.* 版本中，使用的是 <code>resolve.root</code>，如今已经被弃用为 <code>resolve.modules</code>；同时被弃用的还有<code>resolve.fallback</code>、<code>resolve.modulesDirectories</code>。</p>
 <h3 id="设置-test-amp-include-amp-exclude"><a href="#设置-test-amp-include-amp-exclude" class="headerlink" title="设置 test &amp; include &amp; exclude"></a><strong>设置 test &amp; include &amp; exclude</strong></h3><p><code>Webpack</code> 的装载机(loaders)，允许每个子项都可以有以下属性：</p>
 <blockquote>
@@ -90,7 +90,7 @@
 
   <div class="article-tags">
   
-  <span></span> <a href="/tags/Efficiency/">Efficiency</a><a href="/tags/Webpack/">Webpack</a>
+  <span></span> <a href="/tags/Webpack/">Webpack</a><a href="/tags/Efficiency/">Efficiency</a>
   </div>
 
 </div>
@@ -158,6 +158,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/14/265-structured-procrastination/">结构化拖延：把拖延变成产出的清单策略</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/09/264-entropy-increase-law/">熵增定律：一切都会变乱？你漏掉了“孤立”二字</a>
           </li>
         
@@ -174,11 +178,11 @@
           </li>
         
           <li>
-            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
+            <a href="/2026/11/09/260-sunk-cost-fallacy/">沉没成本谬误：越舍不得止损，越容易亏得更多</a>
           </li>
         
           <li>
-            <a href="/2026/11/09/260-sunk-cost-fallacy/">越舍不得止损，越会亏得更多｜一文看懂沉没成本谬误</a>
+            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
           </li>
         
           <li>
@@ -198,7 +202,11 @@
           </li>
         
           <li>
-            <a href="/2026/09/22/2015-03-28-thought-weishang/">微商已死(转载)</a>
+            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
           </li>
         
           <li>
@@ -207,14 +215,6 @@
         
           <li>
             <a href="/2026/09/22/2015-04-01-thought-do/">做，还是不做？做！</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
           </li>
         
       </ul>
@@ -258,7 +258,7 @@
 		  
 		
 		  
-			<li><a href="/categories/Thought/" title="Thought">Thought<sup>27</sup></a></li>
+			<li><a href="/categories/Thought/" title="Thought">Thought<sup>28</sup></a></li>
 		  
 		
 		  
@@ -303,7 +303,7 @@
 		<ul class="clearfix">
 		
 			
-				<li><a href="/tags/Share/" title="Share">Share<sup>137</sup></a></li>
+				<li><a href="/tags/Share/" title="Share">Share<sup>138</sup></a></li>
 			
 		
 			
@@ -311,7 +311,7 @@
 			
 		
 			
-				<li><a href="/tags/Thought/" title="Thought">Thought<sup>52</sup></a></li>
+				<li><a href="/tags/Thought/" title="Thought">Thought<sup>53</sup></a></li>
 			
 		
 			
@@ -371,19 +371,11 @@
 			
 		
 			
-				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Gulp/" title="Gulp">Gulp<sup>6</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
+				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
 			
 		
 			
@@ -391,7 +383,15 @@
 			
 		
 			
+				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
+			
+		
+			
 				<li><a href="/tags/Markdown/" title="Markdown">Markdown<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
 			
 		
 			
@@ -403,7 +403,7 @@
 			
 		
 			
-				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
+				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
 			
 		
 			
@@ -411,27 +411,27 @@
 			
 		
 			
-				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Nice/" title="Nice">Nice<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
+				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/npm/" title="npm">npm<sup>2</sup></a></li>
+				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Regex/" title="Regex">Regex<sup>2</sup></a></li>
+				<li><a href="/tags/Health/" title="Health">Health<sup>2</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/小程序/" title="小程序">小程序<sup>2</sup></a></li>
+				<li><a href="/tags/Adb/" title="Adb">Adb<sup>2</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Puppeteer/" title="Puppeteer">Puppeteer<sup>2</sup></a></li>
 			
 		
 		</ul>

@@ -22,7 +22,7 @@
               "@id": "https://www.jeffjade.com/"
           },
           "description": "晚晴幽草轩；名字取自：“天意怜幽草，人间重晚晴”。专注互联网开发（Web 大前端、快应用、小程序），以及分享优质网站、AI 应用、效率工具、心得感悟等内容。"
-      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2016/08/08/113-toss-gulp/" class="title=&quot;Gulp折腾之路(III)&quot;" itemprop="url">Gulp折腾之路(III)</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2016-08-08T02:10:00.000Z" itemprop="datePublished">发表于 2016-08-08</time></p></header><div class="article-content"><p>对于前端而言，<code>Gulp</code>实在是一个很酷且不可多得的存在；先前就有在<a href="https://www.jeffjade.com/2015/11/25/2015-11-25-toss-gulp/">Gulp探究折腾之路(I)</a>，以及<a href="https://www.jeffjade.com/2016/01/19/2016-01-19-toss-gulp/">Gulp折腾之路(II)</a>对使用心得略作记载；如今，基本都用<code>Vue Webpack</code>双剑合璧来解决所遇到的问题，<code>Gulp</code>也就很少折腾了。以下关于对她的些许记录，也是蛮久之前的事儿了；想来之后也不会过多去涉猎她了，就将这些心得贴于此处，日后若有机缘，复作更新(毕竟：学以致用)。</p><a id="more"></a><p><img src="https://image.nicelinks.site/blank.gif" alt="Gulp折腾之路" data-echo="//image.lovejade.cn/gulpPage.jpg"></p><blockquote><p><strong>微注：</strong> 前端更新实在是迅捷！谈及前端打包工具，<code>Gulp</code> 取代 <code>Grunt</code>荣登王者，其宝座还未热乎，16年 <code>Webpack</code> 便劈天盖地席卷而来。即便笔者在记叙这篇文章时候，也早已是投身于 <code>Webpack</code> 的石榴裙下, 且少使用<code>Gulp</code>了；所以，于此你应该有所考量。当然，Gulp很强大，辅助完成些脚本，也是很好的存在，譬如生成雪碧图、Sftp服务器上传等；且在2016年中也更新到4.0——一个很吸引人的版本。(Update@17/01/16)</p></blockquote><h3 id="Gulp-sftp的喜忧路"><a href="#Gulp-sftp的喜忧路" class="headerlink" title="Gulp-sftp的喜忧路"></a><a href="https://www.npmjs.com/package/gulp-sftp" target="_blank" rel="noopener">Gulp-sftp</a>的喜忧路</h3><p>一路从<strong>Xftp</strong>，<strong>winScp</strong>，<strong>Sublime text3</strong>的sftp插件等迁移至<strong>gulp-sftp</strong>,一路都充满欢喜：毕竟在前端项目模块化、工程化之后，即便<strong>Sublime text3</strong>的sftp插件都不能很好实现需求(需当手动将打包后的东西，借助<strong>Xftp</strong>等工具上传，当然也可以扩展<strong>Sublime text3</strong>的sftp插件的功能)。有了<strong>gulp-sftp</strong>，就能利用<strong>watch</strong>来监测指定文件变化，自动上传指定内容；So Nice（喜）。</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">gulp.task(<span class="string">'upload'</span>, <span class="function"><span class="keyword">function</span>(<span class="params"></span>) </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> gulp.src( jadeWorkDir + <span class="string">'**'</span> )</span><br><span class="line">    .pipe(sftp(&#123;</span><br><span class="line">        host: jadeConfig.sftp.host,</span><br><span class="line">        user: jadeConfig.sftp.user,</span><br><span class="line">        port: jadeConfig.sftp.port,</span><br><span class="line">        key: jadeConfig.sftp.key,</span><br><span class="line">        pass: jadeConfig.sftp.pass,</span><br><span class="line">        remotePath: jadeConfig.sftp.remotePath + jadeConfig.objectDirName</span><br><span class="line">    &#125;));</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
+      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="https://gainmore.ai/" class="">GainMore</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2016/08/08/113-toss-gulp/" class="title=&quot;Gulp折腾之路(III)&quot;" itemprop="url">Gulp折腾之路(III)</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2016-08-08T02:10:00.000Z" itemprop="datePublished">发表于 2016-08-08</time></p></header><div class="article-content"><p>对于前端而言，<code>Gulp</code>实在是一个很酷且不可多得的存在；先前就有在<a href="https://www.jeffjade.com/2015/11/25/2015-11-25-toss-gulp/">Gulp探究折腾之路(I)</a>，以及<a href="https://www.jeffjade.com/2016/01/19/2016-01-19-toss-gulp/">Gulp折腾之路(II)</a>对使用心得略作记载；如今，基本都用<code>Vue Webpack</code>双剑合璧来解决所遇到的问题，<code>Gulp</code>也就很少折腾了。以下关于对她的些许记录，也是蛮久之前的事儿了；想来之后也不会过多去涉猎她了，就将这些心得贴于此处，日后若有机缘，复作更新(毕竟：学以致用)。</p><a id="more"></a><p><img src="https://image.nicelinks.site/blank.gif" alt="Gulp折腾之路" data-echo="//image.lovejade.cn/gulpPage.jpg"></p><blockquote><p><strong>微注：</strong> 前端更新实在是迅捷！谈及前端打包工具，<code>Gulp</code> 取代 <code>Grunt</code>荣登王者，其宝座还未热乎，16年 <code>Webpack</code> 便劈天盖地席卷而来。即便笔者在记叙这篇文章时候，也早已是投身于 <code>Webpack</code> 的石榴裙下, 且少使用<code>Gulp</code>了；所以，于此你应该有所考量。当然，Gulp很强大，辅助完成些脚本，也是很好的存在，譬如生成雪碧图、Sftp服务器上传等；且在2016年中也更新到4.0——一个很吸引人的版本。(Update@17/01/16)</p></blockquote><h3 id="Gulp-sftp的喜忧路"><a href="#Gulp-sftp的喜忧路" class="headerlink" title="Gulp-sftp的喜忧路"></a><a href="https://www.npmjs.com/package/gulp-sftp" target="_blank" rel="noopener">Gulp-sftp</a>的喜忧路</h3><p>一路从<strong>Xftp</strong>，<strong>winScp</strong>，<strong>Sublime text3</strong>的sftp插件等迁移至<strong>gulp-sftp</strong>,一路都充满欢喜：毕竟在前端项目模块化、工程化之后，即便<strong>Sublime text3</strong>的sftp插件都不能很好实现需求(需当手动将打包后的东西，借助<strong>Xftp</strong>等工具上传，当然也可以扩展<strong>Sublime text3</strong>的sftp插件的功能)。有了<strong>gulp-sftp</strong>，就能利用<strong>watch</strong>来监测指定文件变化，自动上传指定内容；So Nice（喜）。</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">gulp.task(<span class="string">'upload'</span>, <span class="function"><span class="keyword">function</span>(<span class="params"></span>) </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> gulp.src( jadeWorkDir + <span class="string">'**'</span> )</span><br><span class="line">    .pipe(sftp(&#123;</span><br><span class="line">        host: jadeConfig.sftp.host,</span><br><span class="line">        user: jadeConfig.sftp.user,</span><br><span class="line">        port: jadeConfig.sftp.port,</span><br><span class="line">        key: jadeConfig.sftp.key,</span><br><span class="line">        pass: jadeConfig.sftp.pass,</span><br><span class="line">        remotePath: jadeConfig.sftp.remotePath + jadeConfig.objectDirName</span><br><span class="line">    &#125;));</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
 <p>但是用它也存在一个问题：比如开启一个新的项目，初始化上传改文件夹时候（运行: <code>gulp
 upload</code>），总会报如下错误：</p>
 <figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">[15:22:46] Starting &apos;upload&apos;...</span><br><span class="line">[15:22:46] Authenticating with password.</span><br><span class="line">events.js:141</span><br><span class="line">    throw er; // Unhandled &apos;error&apos; event</span><br><span class="line">      ^</span><br><span class="line">Error: No such file</span><br><span class="line">    at SFTP._parse (E:\web\cdn\ns\node_modules\ssh2\lib\SFTP\SFTPv3.js:1090:23)</span><br><span class="line">    at ChannelStream.&lt;anonymous&gt; (E:\web\cdn\ns\node_modules\ssh2\lib\SFTP\SFTPv3.js:72:10)</span><br><span class="line">    at emitOne (events.js:77:13)</span><br><span class="line">    at ChannelStream.emit (events.js:169:7)</span><br><span class="line">    at readableAddChunk (_stream_readable.js:146:16)</span><br><span class="line">    at ChannelStream.Readable.push (_stream_readable.js:110:10)</span><br><span class="line">    at Parser.&lt;anonymous&gt; (E:\web\cdn\ns\node_modules\ssh2\lib\Channel.js:102:25)</span><br><span class="line">    at emitOne (events.js:77:13)</span><br><span class="line">    at Parser.emit (events.js:169:7)</span><br><span class="line">    at Parser.parsePacket (E:\web\cdn\ns\node_modules\ssh2\lib\Parser.js:607:12)</span><br></pre></td></tr></table></figure>
@@ -153,6 +153,10 @@ upload</code>），总会报如下错误：</p>
       <ul>
         
           <li>
+            <a href="/2026/12/14/265-structured-procrastination/">结构化拖延：把拖延变成产出的清单策略</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/09/264-entropy-increase-law/">熵增定律：一切都会变乱？你漏掉了“孤立”二字</a>
           </li>
         
@@ -169,11 +173,11 @@ upload</code>），总会报如下错误：</p>
           </li>
         
           <li>
-            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
+            <a href="/2026/11/09/260-sunk-cost-fallacy/">沉没成本谬误：越舍不得止损，越容易亏得更多</a>
           </li>
         
           <li>
-            <a href="/2026/11/09/260-sunk-cost-fallacy/">越舍不得止损，越会亏得更多｜一文看懂沉没成本谬误</a>
+            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
           </li>
         
           <li>
@@ -193,7 +197,11 @@ upload</code>），总会报如下错误：</p>
           </li>
         
           <li>
-            <a href="/2026/09/22/2015-03-28-thought-weishang/">微商已死(转载)</a>
+            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
           </li>
         
           <li>
@@ -202,14 +210,6 @@ upload</code>），总会报如下错误：</p>
         
           <li>
             <a href="/2026/09/22/2015-04-01-thought-do/">做，还是不做？做！</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
           </li>
         
       </ul>
@@ -253,7 +253,7 @@ upload</code>），总会报如下错误：</p>
 		  
 		
 		  
-			<li><a href="/categories/Thought/" title="Thought">Thought<sup>27</sup></a></li>
+			<li><a href="/categories/Thought/" title="Thought">Thought<sup>28</sup></a></li>
 		  
 		
 		  
@@ -298,7 +298,7 @@ upload</code>），总会报如下错误：</p>
 		<ul class="clearfix">
 		
 			
-				<li><a href="/tags/Share/" title="Share">Share<sup>137</sup></a></li>
+				<li><a href="/tags/Share/" title="Share">Share<sup>138</sup></a></li>
 			
 		
 			
@@ -306,7 +306,7 @@ upload</code>），总会报如下错误：</p>
 			
 		
 			
-				<li><a href="/tags/Thought/" title="Thought">Thought<sup>52</sup></a></li>
+				<li><a href="/tags/Thought/" title="Thought">Thought<sup>53</sup></a></li>
 			
 		
 			
@@ -366,19 +366,11 @@ upload</code>），总会报如下错误：</p>
 			
 		
 			
-				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Gulp/" title="Gulp">Gulp<sup>6</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
+				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
 			
 		
 			
@@ -386,7 +378,15 @@ upload</code>），总会报如下错误：</p>
 			
 		
 			
+				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
+			
+		
+			
 				<li><a href="/tags/Markdown/" title="Markdown">Markdown<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
 			
 		
 			
@@ -398,7 +398,7 @@ upload</code>），总会报如下错误：</p>
 			
 		
 			
-				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
+				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
 			
 		
 			
@@ -406,27 +406,27 @@ upload</code>），总会报如下错误：</p>
 			
 		
 			
-				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Nice/" title="Nice">Nice<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
+				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/npm/" title="npm">npm<sup>2</sup></a></li>
+				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Regex/" title="Regex">Regex<sup>2</sup></a></li>
+				<li><a href="/tags/Health/" title="Health">Health<sup>2</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/小程序/" title="小程序">小程序<sup>2</sup></a></li>
+				<li><a href="/tags/Adb/" title="Adb">Adb<sup>2</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Puppeteer/" title="Puppeteer">Puppeteer<sup>2</sup></a></li>
 			
 		
 		</ul>

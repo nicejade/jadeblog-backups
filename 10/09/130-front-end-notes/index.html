@@ -22,7 +22,7 @@
               "@id": "https://www.jeffjade.com/"
           },
           "description": "晚晴幽草轩；名字取自：“天意怜幽草，人间重晚晴”。专注互联网开发（Web 大前端、快应用、小程序），以及分享优质网站、AI 应用、效率工具、心得感悟等内容。"
-      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2017/10/09/130-front-end-notes/" class="title=&quot;晚晴幽草说之-前端札记&quot;" itemprop="url">晚晴幽草说之-前端札记</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2017-10-08T16:30:00.000Z" itemprop="datePublished">发表于 2017-10-09</time></p></header><div class="article-content"><p>坦白来说，写博文这事儿，是一项费力且耗时的工作；如果再加上行文、配图方面的考究润色，就更为不易。但平时，偶有些新的见闻和想法什么的，值得分享讨论；兴致踏来时，则会分享至 <a href="https://hacpai.com/register?r=jeffjade" target="_blank" rel="noopener">HacPai</a>、<a href="https://www.v2ex.com/member/jeffjade" target="_blank" rel="noopener">V2ex</a> 抑或是<a href="http://weibo.com/jeffjade?topnav=1&amp;wvr=5" target="_blank" rel="noopener">微博</a>；而这些分享内容不多，不成整体，难以成篇，故此也很分散；而且受众也飘忽不定，反馈稀薄。这篇文字的存在，即是将平时那些微技随帖，汇集整理，独成一文，分享给关注<a href="https://jeffjade.com" target="_blank" rel="noopener">晚晴幽草轩</a>的朋友们，也将不定期更新；鉴于多半与前端相关，就取其名为：<strong>晚晴幽草说之-前端札记</strong>。</p><a id="more"></a><p><img src="https://image.nicelinks.site/blank.gif" alt="晚晴幽草轩 - 题图来自 500px" data-echo="https://image.lovejade.cn/stock-photo-sky.jpg"></p><h3 id="制作响应电子邮件模板"><a href="#制作响应电子邮件模板" class="headerlink" title="制作响应电子邮件模板"></a><strong>制作响应电子邮件模板</strong></h3><p>近期，为制作一套响应电子邮件模板，倍感疲惫，苦煞心也。当然也收获些许经验，当你需要的是一个非常简单的响应式HTML电子邮件模板时，你可以这样做：可参见 <a href="https://github.com/leemunroe/responsive-html-email-template" target="_blank" rel="noopener">responsive-html-email-template</a>。看起来真的很简单，但实践起来这不是简单且不友好的。当然，你可以使用一些工具，如 <code>gulp</code> ＆ <code>gulp-inline-css</code>，代码如下：</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> gulp = <span class="built_in">require</span>(<span class="string">'gulp'</span>),</span><br><span class="line">  inlineCss = <span class="built_in">require</span>(<span class="string">'gulp-inline-css'</span>)</span><br><span class="line"></span><br><span class="line">gulp.task(<span class="string">'inline-css'</span>, <span class="function"><span class="keyword">function</span>(<span class="params"></span>) </span>&#123;</span><br><span class="line">  <span class="keyword">return</span> gulp.src(<span class="string">'./src/**/*.html'</span>)</span><br><span class="line">    .pipe(inlineCss())</span><br><span class="line">    .pipe(gulp.dest(<span class="string">'build/'</span>))</span><br><span class="line">&#125;)</span><br><span class="line"></span><br><span class="line">gulp.task(<span class="string">'watch'</span>, <span class="function"><span class="keyword">function</span> (<span class="params"></span>) </span>&#123;</span><br><span class="line">    gulp.watch(<span class="string">'./src/**/*.html'</span>, [<span class="string">'inline-css'</span>])</span><br><span class="line">&#125;)</span><br><span class="line"></span><br><span class="line">gulp.task(<span class="string">'default'</span>, [<span class="string">'watch'</span>])</span><br></pre></td></tr></table></figure>
+      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="https://gainmore.ai/" class="">GainMore</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2017/10/09/130-front-end-notes/" class="title=&quot;晚晴幽草说之-前端札记&quot;" itemprop="url">晚晴幽草说之-前端札记</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2017-10-08T16:30:00.000Z" itemprop="datePublished">发表于 2017-10-09</time></p></header><div class="article-content"><p>坦白来说，写博文这事儿，是一项费力且耗时的工作；如果再加上行文、配图方面的考究润色，就更为不易。但平时，偶有些新的见闻和想法什么的，值得分享讨论；兴致踏来时，则会分享至 <a href="https://hacpai.com/register?r=jeffjade" target="_blank" rel="noopener">HacPai</a>、<a href="https://www.v2ex.com/member/jeffjade" target="_blank" rel="noopener">V2ex</a> 抑或是<a href="http://weibo.com/jeffjade?topnav=1&amp;wvr=5" target="_blank" rel="noopener">微博</a>；而这些分享内容不多，不成整体，难以成篇，故此也很分散；而且受众也飘忽不定，反馈稀薄。这篇文字的存在，即是将平时那些微技随帖，汇集整理，独成一文，分享给关注<a href="https://jeffjade.com" target="_blank" rel="noopener">晚晴幽草轩</a>的朋友们，也将不定期更新；鉴于多半与前端相关，就取其名为：<strong>晚晴幽草说之-前端札记</strong>。</p><a id="more"></a><p><img src="https://image.nicelinks.site/blank.gif" alt="晚晴幽草轩 - 题图来自 500px" data-echo="https://image.lovejade.cn/stock-photo-sky.jpg"></p><h3 id="制作响应电子邮件模板"><a href="#制作响应电子邮件模板" class="headerlink" title="制作响应电子邮件模板"></a><strong>制作响应电子邮件模板</strong></h3><p>近期，为制作一套响应电子邮件模板，倍感疲惫，苦煞心也。当然也收获些许经验，当你需要的是一个非常简单的响应式HTML电子邮件模板时，你可以这样做：可参见 <a href="https://github.com/leemunroe/responsive-html-email-template" target="_blank" rel="noopener">responsive-html-email-template</a>。看起来真的很简单，但实践起来这不是简单且不友好的。当然，你可以使用一些工具，如 <code>gulp</code> ＆ <code>gulp-inline-css</code>，代码如下：</p><figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> gulp = <span class="built_in">require</span>(<span class="string">'gulp'</span>),</span><br><span class="line">  inlineCss = <span class="built_in">require</span>(<span class="string">'gulp-inline-css'</span>)</span><br><span class="line"></span><br><span class="line">gulp.task(<span class="string">'inline-css'</span>, <span class="function"><span class="keyword">function</span>(<span class="params"></span>) </span>&#123;</span><br><span class="line">  <span class="keyword">return</span> gulp.src(<span class="string">'./src/**/*.html'</span>)</span><br><span class="line">    .pipe(inlineCss())</span><br><span class="line">    .pipe(gulp.dest(<span class="string">'build/'</span>))</span><br><span class="line">&#125;)</span><br><span class="line"></span><br><span class="line">gulp.task(<span class="string">'watch'</span>, <span class="function"><span class="keyword">function</span> (<span class="params"></span>) </span>&#123;</span><br><span class="line">    gulp.watch(<span class="string">'./src/**/*.html'</span>, [<span class="string">'inline-css'</span>])</span><br><span class="line">&#125;)</span><br><span class="line"></span><br><span class="line">gulp.task(<span class="string">'default'</span>, [<span class="string">'watch'</span>])</span><br></pre></td></tr></table></figure>
 <p>它可以帮助你制作邮件模板，如写一个网页一样。但是你必须自己支持，哦，糟糕。你可能很无奈，直到你见到她 —— <a href="https://mjml.io/" target="_blank" rel="noopener">mjml</a>，她可能是你的救星，关于如何简单制作一套优质的响应式邮件模板。美中不足的是，她也有一些问题。所以，我提供了这个工具，让你更容易使用她，具体参见 <a href="https://github.com/nicejade/responsive-email-template" target="_blank" rel="noopener">responsive-email-template</a>。</p>
 <figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">git clone https://github.com/nicejade/responsive-email-template</span><br><span class="line">npm i (yarn)</span><br><span class="line">./node_modules/.bin/mjml --watch src/index.mjml -o build/index.html</span><br><span class="line"></span><br><span class="line">gulp (If you need extra style)</span><br></pre></td></tr></table></figure>
 <blockquote>
@@ -161,6 +161,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/14/265-structured-procrastination/">结构化拖延：把拖延变成产出的清单策略</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/09/264-entropy-increase-law/">熵增定律：一切都会变乱？你漏掉了“孤立”二字</a>
           </li>
         
@@ -177,11 +181,11 @@
           </li>
         
           <li>
-            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
+            <a href="/2026/11/09/260-sunk-cost-fallacy/">沉没成本谬误：越舍不得止损，越容易亏得更多</a>
           </li>
         
           <li>
-            <a href="/2026/11/09/260-sunk-cost-fallacy/">越舍不得止损，越会亏得更多｜一文看懂沉没成本谬误</a>
+            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
           </li>
         
           <li>
@@ -201,7 +205,11 @@
           </li>
         
           <li>
-            <a href="/2026/09/22/2015-03-28-thought-weishang/">微商已死(转载)</a>
+            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
           </li>
         
           <li>
@@ -210,14 +218,6 @@
         
           <li>
             <a href="/2026/09/22/2015-04-01-thought-do/">做，还是不做？做！</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
           </li>
         
       </ul>
@@ -261,7 +261,7 @@
 		  
 		
 		  
-			<li><a href="/categories/Thought/" title="Thought">Thought<sup>27</sup></a></li>
+			<li><a href="/categories/Thought/" title="Thought">Thought<sup>28</sup></a></li>
 		  
 		
 		  
@@ -306,7 +306,7 @@
 		<ul class="clearfix">
 		
 			
-				<li><a href="/tags/Share/" title="Share">Share<sup>137</sup></a></li>
+				<li><a href="/tags/Share/" title="Share">Share<sup>138</sup></a></li>
 			
 		
 			
@@ -314,7 +314,7 @@
 			
 		
 			
-				<li><a href="/tags/Thought/" title="Thought">Thought<sup>52</sup></a></li>
+				<li><a href="/tags/Thought/" title="Thought">Thought<sup>53</sup></a></li>
 			
 		
 			
@@ -374,19 +374,11 @@
 			
 		
 			
-				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Gulp/" title="Gulp">Gulp<sup>6</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
+				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
 			
 		
 			
@@ -394,7 +386,15 @@
 			
 		
 			
+				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
+			
+		
+			
 				<li><a href="/tags/Markdown/" title="Markdown">Markdown<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
 			
 		
 			
@@ -406,7 +406,7 @@
 			
 		
 			
-				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
+				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
 			
 		
 			
@@ -414,27 +414,27 @@
 			
 		
 			
-				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Nice/" title="Nice">Nice<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
+				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/npm/" title="npm">npm<sup>2</sup></a></li>
+				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Regex/" title="Regex">Regex<sup>2</sup></a></li>
+				<li><a href="/tags/Health/" title="Health">Health<sup>2</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/小程序/" title="小程序">小程序<sup>2</sup></a></li>
+				<li><a href="/tags/Adb/" title="Adb">Adb<sup>2</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Puppeteer/" title="Puppeteer">Puppeteer<sup>2</sup></a></li>
 			
 		
 		</ul>

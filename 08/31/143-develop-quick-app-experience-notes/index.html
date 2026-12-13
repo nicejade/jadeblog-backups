@@ -22,7 +22,7 @@
               "@id": "https://www.jeffjade.com/"
           },
           "description": "晚晴幽草轩；名字取自：“天意怜幽草，人间重晚晴”。专注互联网开发（Web 大前端、快应用、小程序），以及分享优质网站、AI 应用、效率工具、心得感悟等内容。"
-      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2018/08/31/143-develop-quick-app-experience-notes/" class="title=&quot;快应用之开发体验纪要&quot;" itemprop="url">快应用之开发体验纪要</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2018-08-31T10:18:00.000Z" itemprop="datePublished">发表于 2018-08-31</time></p></header><div class="article-content"><p>何谓<a href="https://www.quickapp.cn/" target="_blank" rel="noopener">「快应用」</a>呢？它是基于手机硬件平台的新型应用形态，标准是由主流手机厂商组成的<code>快应用联盟</code>联合制定。其标准的诞生将在研发接口、能力接入、开发者服务等层面建设标准平台，以平台化的生态模式对个人开发者和企业开发者全品类开放。<a href="https://site.lovejade.cn/post/5b5fb5bc615bf842b609105f" target="_blank" rel="noopener">快应用</a>具备传统 APP 完整的应用体验，<strong>无需安装、即点即用</strong>； <strong>覆盖 10 亿设备</strong>，<strong>与操作系统深度集成，探索新型应用场景</strong>。快应用 ──<code>复杂生活的简单答案，让生活更顺畅</code> ── 来自 <a href="https://site.lovejade.cn/post/5b5fb5bc615bf842b609105f" target="_blank" rel="noopener">快应用官方网站 | 倾城之链</a>。</p><a id="more"></a><p><img src="https://image.nicelinks.site/blank.gif" alt="快应用开发体验纪要" data-echo="https://image.lovejade.cn/quickapp.png"></p><blockquote><p>本文首发于个人新博客：<a href="https://nice.lovejade.cn/zh/article/develop-quick-app-experience-notes.html" target="_blank" rel="noopener">静晴轩别苑 | 快应用之开发体验纪要</a>。</p></blockquote><h2 id="快应用特点"><a href="#快应用特点" class="headerlink" title="快应用特点"></a>快应用特点</h2><p>下面列出些关于「快应用」特点，这将有助于对它有更深刻的理解；</p><ul><li>基于手机硬件平台，标准由主流手机厂商组成的快应用联盟制定;</li><li>无需安装、即点即用，且具备传统 APP 完整的应用体验;</li><li>与操作系统深度集成，一键直达;</li><li>更新直接推送，新版本直接更新到后台，用户无感知快应用的技术实现;</li><li>基于前端技术栈开发、可快速迭代;</li><li>通过全新的引擎，将系统原生的渲染机制和接口能力提供给上层应用;</li><li>运行在框架应用进程中，对每个快应用会开一个 <code>Launcher</code> 进程快应用的开发、发布和使用流程;</li><li>开发者需要在快应用官网注册，上传至快应用官网，测试并通过审核后即可进行分发;</li><li>使用前端技术栈进行开发，经过编译、签名后最终产出 <code>rpk</code> 文件;</li><li>开发者需登录快应用官网进行上传和发布，发布前会经过审核快应用与小程序的对比;</li><li>快应用使用 <code>native</code> 渲染，性能体验会比较好，而小程序是使用 <code>webview</code> 渲染 ;</li><li>快应用的系统级能力更强，能调用更多系统级 API;</li></ul><h2 id="与小程序对比"><a href="#与小程序对比" class="headerlink" title="与小程序对比"></a>与小程序对比</h2><table><thead><tr><th style="text-align:center">──</th><th style="text-align:center">开发技术</th><th style="text-align:center">渲染方式</th><th style="text-align:center">硬件资源扶持</th><th style="text-align:center">系统级能力</th><th style="text-align:center">桌面留存</th></tr></thead><tbody><tr><td style="text-align:center">小程序</td><td style="text-align:center">前端技术栈</td><td style="text-align:center"><code>webview</code> 渲染</td><td style="text-align:center">有</td><td style="text-align:center">强</td><td style="text-align:center">有</td></tr><tr><td style="text-align:center">快应用</td><td style="text-align:center">前端技术栈</td><td style="text-align:center"><code>native</code> 渲染</td><td style="text-align:center">无</td><td style="text-align:center">弱</td><td style="text-align:center">有</td></tr></tbody></table><p>以上这些比对，皆是从两者的出生角度而言；可以肯定的是，「快应用」得益于其与生俱来的优势，将在更多应用场景发挥作用，它的崛起，将会给 <code>Android</code> 用户带来更多的便捷。同时作为后起之秀，其开发体验上，是明显优于<code>小程序</code>的；但目前的小程序，已经有长足的发展，而「快应用」才处于刚起步阶段，在经验累积、应用数量、分发传播、社区建设等方面，两者之间还存在些差距；后续故事将会如何，让我们将拭目以待。</p><h2 id="开发-amp-调试"><a href="#开发-amp-调试" class="headerlink" title="开发 &amp; 调试"></a>开发 &amp; 调试</h2><h3 id="环境搭建"><a href="#环境搭建" class="headerlink" title="环境搭建"></a>环境搭建</h3><ul><li>鉴于<code>「快应用」</code>基于前端技术栈来开发，因此需要安装 <a href="https://nodejs.org/en/" target="_blank" rel="noopener">Node.js</a> (&gt;= 6.0)；<a href="https://yarnpkg.com/" target="_blank" rel="noopener">yarn</a> （推荐使用）。</li><li>安装 <a href="https://www.npmjs.com/package/hap-toolkit" target="_blank" rel="noopener">hap-toolkit</a> ；它是针对<code>「快应用」</code>衍生出的开发者工具；</li></ul><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">yarn global add hap-toolkit</span><br><span class="line">// 检测是否成功安装 hap-toolkit</span><br><span class="line">hap -V</span><br></pre></td></tr></table></figure>
+      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="https://gainmore.ai/" class="">GainMore</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2018/08/31/143-develop-quick-app-experience-notes/" class="title=&quot;快应用之开发体验纪要&quot;" itemprop="url">快应用之开发体验纪要</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2018-08-31T10:18:00.000Z" itemprop="datePublished">发表于 2018-08-31</time></p></header><div class="article-content"><p>何谓<a href="https://www.quickapp.cn/" target="_blank" rel="noopener">「快应用」</a>呢？它是基于手机硬件平台的新型应用形态，标准是由主流手机厂商组成的<code>快应用联盟</code>联合制定。其标准的诞生将在研发接口、能力接入、开发者服务等层面建设标准平台，以平台化的生态模式对个人开发者和企业开发者全品类开放。<a href="https://site.lovejade.cn/post/5b5fb5bc615bf842b609105f" target="_blank" rel="noopener">快应用</a>具备传统 APP 完整的应用体验，<strong>无需安装、即点即用</strong>； <strong>覆盖 10 亿设备</strong>，<strong>与操作系统深度集成，探索新型应用场景</strong>。快应用 ──<code>复杂生活的简单答案，让生活更顺畅</code> ── 来自 <a href="https://site.lovejade.cn/post/5b5fb5bc615bf842b609105f" target="_blank" rel="noopener">快应用官方网站 | 倾城之链</a>。</p><a id="more"></a><p><img src="https://image.nicelinks.site/blank.gif" alt="快应用开发体验纪要" data-echo="https://image.lovejade.cn/quickapp.png"></p><blockquote><p>本文首发于个人新博客：<a href="https://nice.lovejade.cn/zh/article/develop-quick-app-experience-notes.html" target="_blank" rel="noopener">静晴轩别苑 | 快应用之开发体验纪要</a>。</p></blockquote><h2 id="快应用特点"><a href="#快应用特点" class="headerlink" title="快应用特点"></a>快应用特点</h2><p>下面列出些关于「快应用」特点，这将有助于对它有更深刻的理解；</p><ul><li>基于手机硬件平台，标准由主流手机厂商组成的快应用联盟制定;</li><li>无需安装、即点即用，且具备传统 APP 完整的应用体验;</li><li>与操作系统深度集成，一键直达;</li><li>更新直接推送，新版本直接更新到后台，用户无感知快应用的技术实现;</li><li>基于前端技术栈开发、可快速迭代;</li><li>通过全新的引擎，将系统原生的渲染机制和接口能力提供给上层应用;</li><li>运行在框架应用进程中，对每个快应用会开一个 <code>Launcher</code> 进程快应用的开发、发布和使用流程;</li><li>开发者需要在快应用官网注册，上传至快应用官网，测试并通过审核后即可进行分发;</li><li>使用前端技术栈进行开发，经过编译、签名后最终产出 <code>rpk</code> 文件;</li><li>开发者需登录快应用官网进行上传和发布，发布前会经过审核快应用与小程序的对比;</li><li>快应用使用 <code>native</code> 渲染，性能体验会比较好，而小程序是使用 <code>webview</code> 渲染 ;</li><li>快应用的系统级能力更强，能调用更多系统级 API;</li></ul><h2 id="与小程序对比"><a href="#与小程序对比" class="headerlink" title="与小程序对比"></a>与小程序对比</h2><table><thead><tr><th style="text-align:center">──</th><th style="text-align:center">开发技术</th><th style="text-align:center">渲染方式</th><th style="text-align:center">硬件资源扶持</th><th style="text-align:center">系统级能力</th><th style="text-align:center">桌面留存</th></tr></thead><tbody><tr><td style="text-align:center">小程序</td><td style="text-align:center">前端技术栈</td><td style="text-align:center"><code>webview</code> 渲染</td><td style="text-align:center">有</td><td style="text-align:center">强</td><td style="text-align:center">有</td></tr><tr><td style="text-align:center">快应用</td><td style="text-align:center">前端技术栈</td><td style="text-align:center"><code>native</code> 渲染</td><td style="text-align:center">无</td><td style="text-align:center">弱</td><td style="text-align:center">有</td></tr></tbody></table><p>以上这些比对，皆是从两者的出生角度而言；可以肯定的是，「快应用」得益于其与生俱来的优势，将在更多应用场景发挥作用，它的崛起，将会给 <code>Android</code> 用户带来更多的便捷。同时作为后起之秀，其开发体验上，是明显优于<code>小程序</code>的；但目前的小程序，已经有长足的发展，而「快应用」才处于刚起步阶段，在经验累积、应用数量、分发传播、社区建设等方面，两者之间还存在些差距；后续故事将会如何，让我们将拭目以待。</p><h2 id="开发-amp-调试"><a href="#开发-amp-调试" class="headerlink" title="开发 &amp; 调试"></a>开发 &amp; 调试</h2><h3 id="环境搭建"><a href="#环境搭建" class="headerlink" title="环境搭建"></a>环境搭建</h3><ul><li>鉴于<code>「快应用」</code>基于前端技术栈来开发，因此需要安装 <a href="https://nodejs.org/en/" target="_blank" rel="noopener">Node.js</a> (&gt;= 6.0)；<a href="https://yarnpkg.com/" target="_blank" rel="noopener">yarn</a> （推荐使用）。</li><li>安装 <a href="https://www.npmjs.com/package/hap-toolkit" target="_blank" rel="noopener">hap-toolkit</a> ；它是针对<code>「快应用」</code>衍生出的开发者工具；</li></ul><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">yarn global add hap-toolkit</span><br><span class="line">// 检测是否成功安装 hap-toolkit</span><br><span class="line">hap -V</span><br></pre></td></tr></table></figure>
 <ul>
 <li>手机安装<a href="https://www.quickapp.cn/docCenter/post/69" target="_blank" rel="noopener">「快应用」调试器</a> ── 一个 <code>Android</code> 应用程序，它可以连接到手机系统内的快应用执行环境，包含<code>扫码安装</code>、<code>本地安装</code>、<code>在线更新</code>、<code>开始调试</code>、等功能；</li>
 </ul>
@@ -192,6 +192,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/14/265-structured-procrastination/">结构化拖延：把拖延变成产出的清单策略</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/09/264-entropy-increase-law/">熵增定律：一切都会变乱？你漏掉了“孤立”二字</a>
           </li>
         
@@ -208,11 +212,11 @@
           </li>
         
           <li>
-            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
+            <a href="/2026/11/09/260-sunk-cost-fallacy/">沉没成本谬误：越舍不得止损，越容易亏得更多</a>
           </li>
         
           <li>
-            <a href="/2026/11/09/260-sunk-cost-fallacy/">越舍不得止损，越会亏得更多｜一文看懂沉没成本谬误</a>
+            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
           </li>
         
           <li>
@@ -232,7 +236,11 @@
           </li>
         
           <li>
-            <a href="/2026/09/22/2015-03-28-thought-weishang/">微商已死(转载)</a>
+            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
           </li>
         
           <li>
@@ -241,14 +249,6 @@
         
           <li>
             <a href="/2026/09/22/2015-04-01-thought-do/">做，还是不做？做！</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
           </li>
         
       </ul>
@@ -292,7 +292,7 @@
 		  
 		
 		  
-			<li><a href="/categories/Thought/" title="Thought">Thought<sup>27</sup></a></li>
+			<li><a href="/categories/Thought/" title="Thought">Thought<sup>28</sup></a></li>
 		  
 		
 		  
@@ -337,7 +337,7 @@
 		<ul class="clearfix">
 		
 			
-				<li><a href="/tags/Share/" title="Share">Share<sup>137</sup></a></li>
+				<li><a href="/tags/Share/" title="Share">Share<sup>138</sup></a></li>
 			
 		
 			
@@ -345,7 +345,7 @@
 			
 		
 			
-				<li><a href="/tags/Thought/" title="Thought">Thought<sup>52</sup></a></li>
+				<li><a href="/tags/Thought/" title="Thought">Thought<sup>53</sup></a></li>
 			
 		
 			
@@ -405,19 +405,11 @@
 			
 		
 			
-				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Gulp/" title="Gulp">Gulp<sup>6</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
+				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
 			
 		
 			
@@ -425,7 +417,15 @@
 			
 		
 			
+				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
+			
+		
+			
 				<li><a href="/tags/Markdown/" title="Markdown">Markdown<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
 			
 		
 			
@@ -437,7 +437,7 @@
 			
 		
 			
-				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
+				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
 			
 		
 			
@@ -445,27 +445,27 @@
 			
 		
 			
-				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Nice/" title="Nice">Nice<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
+				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/npm/" title="npm">npm<sup>2</sup></a></li>
+				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Regex/" title="Regex">Regex<sup>2</sup></a></li>
+				<li><a href="/tags/Health/" title="Health">Health<sup>2</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/小程序/" title="小程序">小程序<sup>2</sup></a></li>
+				<li><a href="/tags/Adb/" title="Adb">Adb<sup>2</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Puppeteer/" title="Puppeteer">Puppeteer<sup>2</sup></a></li>
 			
 		
 		</ul>

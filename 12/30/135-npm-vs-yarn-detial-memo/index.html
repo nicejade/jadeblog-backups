@@ -22,7 +22,7 @@
               "@id": "https://www.jeffjade.com/"
           },
           "description": "晚晴幽草轩；名字取自：“天意怜幽草，人间重晚晴”。专注互联网开发（Web 大前端、快应用、小程序），以及分享优质网站、AI 应用、效率工具、心得感悟等内容。"
-      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2017/12/30/135-npm-vs-yarn-detial-memo/" class="title=&quot;Npm" vs yarn itemprop="url">Npm vs Yarn 之备忘详单</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2017-12-30T13:21:00.000Z" itemprop="datePublished">发表于 2017-12-30</time></p></header><div class="article-content"><p>有则笑话，如此讲到：“老丈人爱吃核桃，昨天买了二斤陪妻子送去，老丈人年轻时练过武，用手一拍核桃就碎了，笑着对我说：你还用锤子，你看我用手就成。我嘴一抽，来了句：人和动物最大的区别就是人会使用工具。……”。撇开这样特例场景，这句话还是非常用有道理的；毕竟从远古石器时期或更早，到如今，所言之语，所穿之衣，代步之车，所学的知识，所晓的常识…..皆是工具；可以说绝大部分人之间的差异(天才级除外)，仅在于工具使用之优劣罢了。在工具的使用中，很多人极大程度上停留于会用层面，如若不遇到问题，几乎就处于停滞；这本身倒也没有问题，但可能因为没有透彻的了解，而错失了对该物可以拥有的想象力，从而错过了许多本该有的美好，如此的可惜。</p><a id="more"></a><blockquote><p><strong><span style="color: #d71345">『有则推荐』</span></strong>: 自 2017 年初，就有开始利用闲余时光，打磨个人最新作品——<a href="https://site.lovejade.cn/?from=jeffjade.com" target="_blank" rel="noopener"><strong>「倾城之链」</strong></a> ，有意将其打造成优良开放型平台，旨在云集全球优秀网站，让您更为便捷地探索互联网中那更广阔的世界；在这里，您可以轻松<strong>发现</strong>、<strong>学习</strong>、<strong>分享</strong>更多<code>有用</code>或<code>有趣</code>的事物。目前仍在不断迭代、优化中，如果您对此感兴趣，不妨先尝试一下： <a href="https://site.lovejade.cn/?from=jeffjade.com" target="_blank" rel="noopener">「倾城之链」</a>；亦十分欢迎提出您宝贵意见或建议（亦可通过微信扫，描如下小程序码进行体验）。 (Upade@2020-05-01 于深圳.南山)。</p></blockquote><p><img src="https://image.nicelinks.site/blank.gif" style="min-width: 300px" alt="小程序码 - 倾城之链" data-echo="https://image.lovejade.cn/nicelinks-miniprogram-code.jpeg?imageView2/1/w/300/h/300/interlace/1/ignore-error/1"></p><p>坦白说，在从事前端方面工作，蛮长一段时间内，就因缺乏对 Npm 有足够的认知，使得后来对其诸多讯息，颇感「相见恨晚」；在本篇中，将客观陈述 Npm 与 Yarn 的各自功用，以此显出两者间的差异；同时，以比较的形式，列出「常用命令清单」，以方便使用之时，作为参考(将陆续更新以完善)；同时也欲借此，再次倡导那经典名言：<strong>「工欲善其事，必先利其器」</strong>，与诸君共勉。</p><p><img src="https://image.nicelinks.site/blank.gif" alt="NPM vs Yarn" data-echo="https://image.lovejade.cn/npm-vs-yarn.png"></p><h2 id="什么是-Npm，Yarn"><a href="#什么是-Npm，Yarn" class="headerlink" title="什么是 Npm，Yarn"></a><strong>什么是 Npm，Yarn</strong></h2><h3 id="什么是-npm？"><a href="#什么是-npm？" class="headerlink" title="什么是 npm？"></a><strong>什么是 npm？</strong></h3><p><code>npm</code> 即：<a href="https://www.npmjs.com/" target="_blank" rel="noopener">npm package manager </a>，是一种重用其他开发人员的代码的方法，也是一种与他人共享代码的方式，并且可以很容易地管理不同版本的代码。<code>npm</code> 开始作为 Node 包管理器，所以你会发现很多模块可以在服务器端使用。也有很多的包添加命令供您在命令行中使用。你还会发现可以在前端使用的软件包。</p><p><code>npm</code> 由三个不同的部分组成：网站，注册表和 CLI 。该网站是用户发现软件包的主要工具，注册表是一个关于软件包信息的大型数据库，而 CLI 则是开发者如何在注册表上发布他们的软件包或下载他们希望安装的软件包。更多详细内容，可参见 <a href="https://docs.npmjs.com/getting-started/what-is-npm" target="_blank" rel="noopener">what-is-npm</a>。</p><h3 id="什么是-yarn？"><a href="#什么是-yarn？" class="headerlink" title="什么是 yarn？"></a><strong>什么是 yarn？</strong></h3><blockquote><p><code>Yarn</code> 对你的代码来说是一个包管理器， 你可以通过它使用全世界开发者的代码，或者分享自己的代码。 Yarn 做这些快捷、安全、可靠，所以你不用担心什么。通过 <code>Yarn</code>，你可以使用其他开发者针对不同问题的解决方案，使自己的开发过程更简单。 使用过程中遇到问题，你可以将其上报或者贡献解决方案。一旦问题被修复，Yarn会更新保持同步。</p></blockquote><p><code>Yarn</code> 是 Facebook, Google, Exponent 和 Tilde 开发的一款新的 JavaScript 包管理工具。它并没有试图完全取代 npm。Yarn 同样是一个从 npm 注册源获取模块的新的 CLI 客户端。注册的方式不会有任何变化 —— 你同样可以正常获取与发布包。它存在的目的是解决团队在使用 <code>npm</code> 面临的少数问题。当然，在 <code>Node</code> 版本断更替中，Npm 本身也在积极更新。</p><h2 id="关于安装-更新"><a href="#关于安装-更新" class="headerlink" title="关于安装/更新"></a><strong>关于安装/更新</strong></h2><h3 id="如何安装-更新-Npm"><a href="#如何安装-更新-Npm" class="headerlink" title="如何安装/更新 Npm"></a><strong>如何安装/更新 Npm</strong></h3><h4 id="如何安装-Npm"><a href="#如何安装-Npm" class="headerlink" title="如何安装 Npm"></a><strong>如何安装 Npm</strong></h4><p><code>npm</code> 开始作为 Node 包管理器，所以它的安装是跟 Node.js 捆绑在一起的。至于如何安装 Node.js, Npm 官方，在 <a href="https://docs.npmjs.com/getting-started/installing-node" target="_blank" rel="noopener">Installing Node.js and updating npm</a> 做了阐述。之前在不同平台尝试更新 Node.js 之时，也是遇到过各种问题，有在 <a href="http://www.jianshu.com/p/019b10b948b6" target="_blank" rel="noopener">NodeJs 升级/安装折腾记</a> 一文做了记载；折腾许久，得出的结论跟官网一致：</p><blockquote><p>如果您使用的是OS X或Windows，安装Node.js的最佳方法是：使用 <a href="https://nodejs.org/en/download/" target="_blank" rel="noopener">Node.js下载页面</a>中的一个安装程序。(笔者微注：如是我中国大陆用户，去<a href="https://npm.taobao.org/mirrors/node" target="_blank" rel="noopener">淘宝 Node.js 镜像</a>下载，会是快速的法子)。</p></blockquote><h4 id="如何更新-Npm"><a href="#如何更新-Npm" class="headerlink" title="如何更新 Npm"></a><strong>如何更新 Npm</strong></h4><ol><li>npm install npm@latest -g （npm install npm -g）</li><li>更新(重新下载) Node.js</li></ol><h4 id="如何安装-Yarn"><a href="#如何安装-Yarn" class="headerlink" title="如何安装 Yarn"></a><strong>如何安装 Yarn</strong></h4><p>对于如何安装 <code>Yarn</code>，Yarn 官方给出了很全面的说明，详见 <a href="https://yarnpkg.com/zh-Hans/docs/install" target="_blank" rel="noopener">Install Yarn</a>；涵盖 MacOs，Windows，Linux 等平台，并且还给出一些备用安装方式，譬如通过 <code>npm</code> 来安装：</p><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install --global yarn</span><br></pre></td></tr></table></figure>
+      }</script><script data-ad-client="ca-pub-8586652723015758" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><script>(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"ca-pub-8586652723015758",enable_page_level_ads:!0})</script><script async src="https://fundingchoicesmessages.google.com/i/pub-8586652723015758?ers=1" nonce="aGbKV4c6yTWqLTY3cuk_Vg"></script><script nonce="aGbKV4c6yTWqLTY3cuk_Vg">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script><script src="https://fastly.jsdelivr.net/npm/reward-service@1.1.1/dist/reward-service-min.js"></script></head></html><body><header><div><div id="textlogo"><h1 class="site-name"><a href="/" title="晚晴幽草轩"></a></h1><h2 class="blog-motto">It&#39;s only too late if you decide it is. Get busy living. or get busy dying!</h2></div><div class="navbar"><a class="navbutton navmobile" href="#" title="云轩菜单"></a></div><nav class="animated"><ul><ul><li><a href="/" class="">Home</a></li><li><a href="https://gainmore.ai/" class="">GainMore</a></li><li><a href="/nicelinks" class="">Links</a></li><li><a href="https://niceshare.site/?ref=jeffjade.com" class="">Homepage</a></li><li><a href="/archives" class="">Archives</a></li><li><a href="/about-me" class="">About</a></li><li><form class="search" action="//google.com/search" method="get" accept-charset="utf-8"><label>Search</label><input type="search" id="search" name="q" autocomplete="off" maxlength="20" placeholder="Search"> <input type="hidden" name="q" value="site:www.jeffjade.com"></form></li></ul></ul></nav></div></header><div id="container"><div id="main" class="post" itemscope itemprop="blogPost"><article itemprop="articleBody"><header class="article-info clearfix"><h1 itemprop="name"><a href="/2017/12/30/135-npm-vs-yarn-detial-memo/" class="title=&quot;Npm" vs yarn itemprop="url">Npm vs Yarn 之备忘详单</a></h1><p class="article-author">By <a href="https://www.jeffjade.com/about-me" title="晚晴幽草轩轩主" target="_blank" itemprop="author">晚晴幽草轩轩主</a></p><p class="article-time"><time datetime="2017-12-30T13:21:00.000Z" itemprop="datePublished">发表于 2017-12-30</time></p></header><div class="article-content"><p>有则笑话，如此讲到：“老丈人爱吃核桃，昨天买了二斤陪妻子送去，老丈人年轻时练过武，用手一拍核桃就碎了，笑着对我说：你还用锤子，你看我用手就成。我嘴一抽，来了句：人和动物最大的区别就是人会使用工具。……”。撇开这样特例场景，这句话还是非常用有道理的；毕竟从远古石器时期或更早，到如今，所言之语，所穿之衣，代步之车，所学的知识，所晓的常识…..皆是工具；可以说绝大部分人之间的差异(天才级除外)，仅在于工具使用之优劣罢了。在工具的使用中，很多人极大程度上停留于会用层面，如若不遇到问题，几乎就处于停滞；这本身倒也没有问题，但可能因为没有透彻的了解，而错失了对该物可以拥有的想象力，从而错过了许多本该有的美好，如此的可惜。</p><a id="more"></a><blockquote><p><strong><span style="color: #d71345">『有则推荐』</span></strong>: 自 2017 年初，就有开始利用闲余时光，打磨个人最新作品——<a href="https://site.lovejade.cn/?from=jeffjade.com" target="_blank" rel="noopener"><strong>「倾城之链」</strong></a> ，有意将其打造成优良开放型平台，旨在云集全球优秀网站，让您更为便捷地探索互联网中那更广阔的世界；在这里，您可以轻松<strong>发现</strong>、<strong>学习</strong>、<strong>分享</strong>更多<code>有用</code>或<code>有趣</code>的事物。目前仍在不断迭代、优化中，如果您对此感兴趣，不妨先尝试一下： <a href="https://site.lovejade.cn/?from=jeffjade.com" target="_blank" rel="noopener">「倾城之链」</a>；亦十分欢迎提出您宝贵意见或建议（亦可通过微信扫，描如下小程序码进行体验）。 (Upade@2020-05-01 于深圳.南山)。</p></blockquote><p><img src="https://image.nicelinks.site/blank.gif" style="min-width: 300px" alt="小程序码 - 倾城之链" data-echo="https://image.lovejade.cn/nicelinks-miniprogram-code.jpeg?imageView2/1/w/300/h/300/interlace/1/ignore-error/1"></p><p>坦白说，在从事前端方面工作，蛮长一段时间内，就因缺乏对 Npm 有足够的认知，使得后来对其诸多讯息，颇感「相见恨晚」；在本篇中，将客观陈述 Npm 与 Yarn 的各自功用，以此显出两者间的差异；同时，以比较的形式，列出「常用命令清单」，以方便使用之时，作为参考(将陆续更新以完善)；同时也欲借此，再次倡导那经典名言：<strong>「工欲善其事，必先利其器」</strong>，与诸君共勉。</p><p><img src="https://image.nicelinks.site/blank.gif" alt="NPM vs Yarn" data-echo="https://image.lovejade.cn/npm-vs-yarn.png"></p><h2 id="什么是-Npm，Yarn"><a href="#什么是-Npm，Yarn" class="headerlink" title="什么是 Npm，Yarn"></a><strong>什么是 Npm，Yarn</strong></h2><h3 id="什么是-npm？"><a href="#什么是-npm？" class="headerlink" title="什么是 npm？"></a><strong>什么是 npm？</strong></h3><p><code>npm</code> 即：<a href="https://www.npmjs.com/" target="_blank" rel="noopener">npm package manager </a>，是一种重用其他开发人员的代码的方法，也是一种与他人共享代码的方式，并且可以很容易地管理不同版本的代码。<code>npm</code> 开始作为 Node 包管理器，所以你会发现很多模块可以在服务器端使用。也有很多的包添加命令供您在命令行中使用。你还会发现可以在前端使用的软件包。</p><p><code>npm</code> 由三个不同的部分组成：网站，注册表和 CLI 。该网站是用户发现软件包的主要工具，注册表是一个关于软件包信息的大型数据库，而 CLI 则是开发者如何在注册表上发布他们的软件包或下载他们希望安装的软件包。更多详细内容，可参见 <a href="https://docs.npmjs.com/getting-started/what-is-npm" target="_blank" rel="noopener">what-is-npm</a>。</p><h3 id="什么是-yarn？"><a href="#什么是-yarn？" class="headerlink" title="什么是 yarn？"></a><strong>什么是 yarn？</strong></h3><blockquote><p><code>Yarn</code> 对你的代码来说是一个包管理器， 你可以通过它使用全世界开发者的代码，或者分享自己的代码。 Yarn 做这些快捷、安全、可靠，所以你不用担心什么。通过 <code>Yarn</code>，你可以使用其他开发者针对不同问题的解决方案，使自己的开发过程更简单。 使用过程中遇到问题，你可以将其上报或者贡献解决方案。一旦问题被修复，Yarn会更新保持同步。</p></blockquote><p><code>Yarn</code> 是 Facebook, Google, Exponent 和 Tilde 开发的一款新的 JavaScript 包管理工具。它并没有试图完全取代 npm。Yarn 同样是一个从 npm 注册源获取模块的新的 CLI 客户端。注册的方式不会有任何变化 —— 你同样可以正常获取与发布包。它存在的目的是解决团队在使用 <code>npm</code> 面临的少数问题。当然，在 <code>Node</code> 版本断更替中，Npm 本身也在积极更新。</p><h2 id="关于安装-更新"><a href="#关于安装-更新" class="headerlink" title="关于安装/更新"></a><strong>关于安装/更新</strong></h2><h3 id="如何安装-更新-Npm"><a href="#如何安装-更新-Npm" class="headerlink" title="如何安装/更新 Npm"></a><strong>如何安装/更新 Npm</strong></h3><h4 id="如何安装-Npm"><a href="#如何安装-Npm" class="headerlink" title="如何安装 Npm"></a><strong>如何安装 Npm</strong></h4><p><code>npm</code> 开始作为 Node 包管理器，所以它的安装是跟 Node.js 捆绑在一起的。至于如何安装 Node.js, Npm 官方，在 <a href="https://docs.npmjs.com/getting-started/installing-node" target="_blank" rel="noopener">Installing Node.js and updating npm</a> 做了阐述。之前在不同平台尝试更新 Node.js 之时，也是遇到过各种问题，有在 <a href="http://www.jianshu.com/p/019b10b948b6" target="_blank" rel="noopener">NodeJs 升级/安装折腾记</a> 一文做了记载；折腾许久，得出的结论跟官网一致：</p><blockquote><p>如果您使用的是OS X或Windows，安装Node.js的最佳方法是：使用 <a href="https://nodejs.org/en/download/" target="_blank" rel="noopener">Node.js下载页面</a>中的一个安装程序。(笔者微注：如是我中国大陆用户，去<a href="https://npm.taobao.org/mirrors/node" target="_blank" rel="noopener">淘宝 Node.js 镜像</a>下载，会是快速的法子)。</p></blockquote><h4 id="如何更新-Npm"><a href="#如何更新-Npm" class="headerlink" title="如何更新 Npm"></a><strong>如何更新 Npm</strong></h4><ol><li>npm install npm@latest -g （npm install npm -g）</li><li>更新(重新下载) Node.js</li></ol><h4 id="如何安装-Yarn"><a href="#如何安装-Yarn" class="headerlink" title="如何安装 Yarn"></a><strong>如何安装 Yarn</strong></h4><p>对于如何安装 <code>Yarn</code>，Yarn 官方给出了很全面的说明，详见 <a href="https://yarnpkg.com/zh-Hans/docs/install" target="_blank" rel="noopener">Install Yarn</a>；涵盖 MacOs，Windows，Linux 等平台，并且还给出一些备用安装方式，譬如通过 <code>npm</code> 来安装：</p><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install --global yarn</span><br></pre></td></tr></table></figure>
 <p>当然，<code>Yarn</code> 官方在 <a href="https://yarnpkg.com/zh-Hans/docs/install#alternatives-tab" target="_blank" rel="noopener">Yarn 备选安装方式</a>有明确讲道：</p>
 <blockquote>
 <p>一般来说, 不推荐通过 <code>npm</code> 安装 <code>Yarn</code>，在用基于 Node 的包管理器安装 Yarn 时，该包未被签名， 并且只通过基本的 <code>SHA1</code> 散列进行唯一完整性检查。这在安装系统级应用时有安全风险。因为这些原因，高度推荐用你的操作系统最适合的方式来安装 Yarn。</p>
@@ -352,6 +352,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/14/265-structured-procrastination/">结构化拖延：把拖延变成产出的清单策略</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/09/264-entropy-increase-law/">熵增定律：一切都会变乱？你漏掉了“孤立”二字</a>
           </li>
         
@@ -368,11 +372,11 @@
           </li>
         
           <li>
-            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
+            <a href="/2026/11/09/260-sunk-cost-fallacy/">沉没成本谬误：越舍不得止损，越容易亏得更多</a>
           </li>
         
           <li>
-            <a href="/2026/11/09/260-sunk-cost-fallacy/">越舍不得止损，越会亏得更多｜一文看懂沉没成本谬误</a>
+            <a href="/2026/11/09/255-survivorship-bias/">幸存者偏差：为什么你看到的成功，可能只是幸存者？</a>
           </li>
         
           <li>
@@ -392,7 +396,11 @@
           </li>
         
           <li>
-            <a href="/2026/09/22/2015-03-28-thought-weishang/">微商已死(转载)</a>
+            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
+          </li>
+        
+          <li>
+            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
           </li>
         
           <li>
@@ -401,14 +409,6 @@
         
           <li>
             <a href="/2026/09/22/2015-04-01-thought-do/">做，还是不做？做！</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-03-thought-poor-son-rich-gril-education/">穷养儿富养女真正的内涵(转)</a>
-          </li>
-        
-          <li>
-            <a href="/2026/09/22/2015-04-06-java-thread/">多线程基础之Runnable/Thread与Callable</a>
           </li>
         
       </ul>
@@ -452,7 +452,7 @@
 		  
 		
 		  
-			<li><a href="/categories/Thought/" title="Thought">Thought<sup>27</sup></a></li>
+			<li><a href="/categories/Thought/" title="Thought">Thought<sup>28</sup></a></li>
 		  
 		
 		  
@@ -497,7 +497,7 @@
 		<ul class="clearfix">
 		
 			
-				<li><a href="/tags/Share/" title="Share">Share<sup>137</sup></a></li>
+				<li><a href="/tags/Share/" title="Share">Share<sup>138</sup></a></li>
 			
 		
 			
@@ -505,7 +505,7 @@
 			
 		
 			
-				<li><a href="/tags/Thought/" title="Thought">Thought<sup>52</sup></a></li>
+				<li><a href="/tags/Thought/" title="Thought">Thought<sup>53</sup></a></li>
 			
 		
 			
@@ -565,19 +565,11 @@
 			
 		
 			
-				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Gulp/" title="Gulp">Gulp<sup>6</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
-			
-		
-			
-				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
+				<li><a href="/tags/Java/" title="Java">Java<sup>6</sup></a></li>
 			
 		
 			
@@ -585,7 +577,15 @@
 			
 		
 			
+				<li><a href="/tags/Chrome/" title="Chrome">Chrome<sup>5</sup></a></li>
+			
+		
+			
 				<li><a href="/tags/Markdown/" title="Markdown">Markdown<sup>5</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Movie/" title="Movie">Movie<sup>5</sup></a></li>
 			
 		
 			
@@ -597,7 +597,7 @@
 			
 		
 			
-				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
+				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
 			
 		
 			
@@ -605,27 +605,27 @@
 			
 		
 			
-				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
-			
-		
-			
 				<li><a href="/tags/Nice/" title="Nice">Nice<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/jQuery/" title="jQuery">jQuery<sup>3</sup></a></li>
+				<li><a href="/tags/Travel/" title="Travel">Travel<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/npm/" title="npm">npm<sup>2</sup></a></li>
+				<li><a href="/tags/Hexo/" title="Hexo">Hexo<sup>3</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/Regex/" title="Regex">Regex<sup>2</sup></a></li>
+				<li><a href="/tags/Health/" title="Health">Health<sup>2</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/小程序/" title="小程序">小程序<sup>2</sup></a></li>
+				<li><a href="/tags/Adb/" title="Adb">Adb<sup>2</sup></a></li>
+			
+		
+			
+				<li><a href="/tags/Puppeteer/" title="Puppeteer">Puppeteer<sup>2</sup></a></li>
 			
 		
 		</ul>
